@@ -1,0 +1,361 @@
+/* First viewport. Midnight and the pale blue action use the existing Earth palette. */
+:root{--home-sky:#040810;--home-ink:#f2f4f3;--home-dim:#b6c3d0;--home-action:#c0e1ee;--home-panel:#14212b;--home-edge:clamp(22px,5vw,88px)}
+header.mobile-nav-ready{background:var(--home-sky);border:0;box-shadow:none;backdrop-filter:none}
+header.mobile-nav-ready .wrap.nav{max-width:none;margin:0;padding:0 var(--home-edge);width:100%;height:66px;min-height:66px}
+header .brand{font:600 17px var(--sans);color:var(--home-ink)}
+header .brand small{display:none}
+header .brandmark{width:auto;height:auto;background:none;border:0;color:var(--home-action);font:italic 34px/.8 var(--serif);margin-right:7px}
+.home-shortcuts{display:flex;align-items:center;gap:32px;margin-left:auto;margin-right:32px;font:15px var(--sans)}
+header.mobile-nav-ready .mobile-menu-toggle{background:none;border:0;font:15px var(--sans);padding:0;min-width:52px;box-shadow:none}
+header.mobile-nav-ready.mobile-nav-open .navlinks{left:auto;right:var(--home-edge);width:min(390px,calc(100vw - 44px));background:var(--home-panel);border:none}
+.cosmic-hero{height:calc(100svh - 66px)!important;min-height:640px!important;max-height:1120px!important;background:var(--home-sky)}
+.cosmic-hero::after,.cosmic-hero .space-vignette{display:none}
+.cosmic-hero .space-copy{left:var(--home-edge)!important;right:auto;top:24%!important;width:59%;max-width:none;margin:0;padding:0}
+.cosmic-hero .space-copy h1{font:normal 400 clamp(90px,10.8vw,190px)/.96 var(--serif)!important;color:var(--home-ink);letter-spacing:-.055em!important;word-spacing:.04em;text-shadow:none;white-space:nowrap;margin:0}
+.cosmic-hero .space-intro{margin:34px 0 0;max-width:21em!important;color:var(--home-ink);font:400 clamp(17px,1.42vw,23px)/1.72 var(--sans)!important;letter-spacing:.015em;text-wrap:pretty}
+.cosmic-hero .space-actions{margin:29px 0 0;display:flex;gap:0}
+.cosmic-hero .space-primary{display:inline-flex;width:auto;align-items:center;justify-content:space-between;gap:25px;min-height:48px;padding:0 22px;background:var(--home-action);color:var(--home-sky);border:0;border-radius:0;font:600 16px var(--sans);box-shadow:none}
+.cosmic-hero .space-primary::after{display:none}
+.home-film,.earth-entry,.star-tools{position:absolute;z-index:4;color:var(--home-ink);font-family:var(--sans)}
+.home-film{bottom:clamp(36px,7.5vh,95px);left:var(--home-edge);display:flex;align-items:center;gap:20px;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.home-film img{width:66px;height:90px;object-fit:cover;border-radius:0}
+.home-film strong{display:block;color:var(--home-ink);font:400 33px/1.2 var(--serif);letter-spacing:.035em}
+.home-film span span{display:block;color:var(--home-dim);font:14px/1.8 var(--sans)}
+.home-film .film-arrow{color:var(--home-action);font:22px var(--sans);align-self:flex-start}
+.home-film:hover strong,.earth-entry:hover{text-decoration:underline;text-underline-offset:.2em}
+.earth-entry{right:13%;bottom:9%;padding:12px 4px;font:16px var(--sans);color:var(--home-action)}
+.cosmic-hero:not([data-selected-planet="EARTH"][data-solar-mode="focus"]) .earth-entry{display:none}
+.star-tools{right:var(--home-edge);top:10px;z-index:9}
+.star-tools summary{display:block;list-style:none;cursor:pointer;text-align:right;font:15px/44px var(--sans);color:var(--home-dim)}
+.star-tools summary::-webkit-details-marker{display:none}
+.star-tools summary::after{content:' ＋'}
+.star-tools[open] summary::after{content:' －'}
+.star-tools[open]{background:var(--home-panel);padding:4px 17px 15px}
+.tools-body{width:min(350px,calc(100vw - 80px));display:flex;flex-direction:column;gap:10px;max-height:calc(100svh - 160px);overflow:auto}
+.cosmic-hero .tools-body :is(.solar-toolbar,.solar-instruction,.planet-dock,.panel-toggle,.orbit-panel,.scene-clock){position:static!important;inset:auto!important;margin:0!important;transform:none!important;width:100%!important;max-width:none!important}
+.tools-body .scene-clock,.tools-body .crosshair{display:none}
+.cosmic-hero .tools-body .solar-toolbar{display:flex}
+.tools-body .solar-toolbar button{flex:1}
+.tools-body .solar-instruction{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools-body #solarHint{font:13px/1.5 var(--sans)}
+.cosmic-hero .tools-body .planet-dock{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));height:auto!important;overflow:visible!important;gap:4px}
+.tools-body .planet-dock-toggle{position:static;grid-column:1/-1;grid-row:1}
+.tools-body .planet-dock.collapsed .planet-button{display:none!important}
+.tools-body .planet-button{min-height:44px;min-width:0}
+.tools-body .panel-toggle{display:block}
+.tools-body .extra-tools{display:flex;gap:6px}
+.tools-body button{font:14px var(--sans);color:var(--home-ink);background:#223240;border:0;padding:8px;min-height:44px;cursor:pointer}
+body.home-in-view :is(#motionToggle,#drawDock){display:none!important}
+body.home-in-view.piano-compact-mounted #pianoRail.piano-compact.collapsed{right:var(--home-edge)!important;bottom:14px!important;width:83px!important}
+body.home-in-view.piano-compact-mounted #pianoRail.piano-compact.collapsed .pr-expand{width:83px!important;background:var(--home-panel);border:0;border-radius:0;display:flex;align-items:center;justify-content:center;gap:7px;font:15px var(--sans)!important}
+body.home-in-view .pr-expand::after{content:'钢琴'}
+html[lang^="en"] body.home-in-view .pr-expand::after{content:'Piano'}
+.cosmic-hero :is(a,button,summary):focus-visible{outline:3px solid var(--home-action);outline-offset:3px}
+#portfolioEntryGate:has(#entryChoice:not([hidden])){background:transparent;backdrop-filter:none;place-items:end center;padding:0}
+#portfolioEntryGate:has(#entryChoice:not([hidden])) .anc-entry-card{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;background:var(--home-panel);padding:16px var(--home-edge)}
+#portfolioEntryGate:has(#entryChoice:not([hidden])) :is(.anc-entry-eyebrow,.anc-entry-safety,#entryStatus:empty,#entryIntro,.anc-entry-option span){display:none}
+#entryChoice:not([hidden]){display:flex;gap:18px;align-items:center}
+#entryChoice #entryTitle{font:400 20px var(--sans);color:var(--home-ink);margin:0 auto 0 0}
+#entryChoice .anc-entry-option{width:auto;min-height:44px;margin:0;border:0;border-radius:0;padding:0 14px;background:none;color:var(--home-ink)}
+#entryChoice #entryGuest{background:var(--home-action);color:var(--home-sky)}
+#entryChoice .anc-entry-option strong{font:500 15px var(--sans);color:inherit}
+@media(max-width:900px){
+ header.mobile-nav-ready .wrap.nav{height:58px;min-height:58px}
+ .home-shortcuts{gap:12px;margin-right:20px;font-size:14px}.home-shortcuts a:nth-child(2){display:none}
+ .cosmic-hero{height:calc(100svh - 58px)!important;min-height:705px!important;max-height:1000px!important}
+ .cosmic-hero .space-copy{top:49%!important;left:var(--home-edge)!important;width:calc(100% - 2 * var(--home-edge))}
+ .cosmic-hero .space-copy h1{font-size:clamp(62px,18vw,112px)!important}
+ .cosmic-hero .space-intro{font-size:16px!important;line-height:1.55!important;max-width:23em!important;margin-top:19px}
+ .cosmic-hero .space-actions{margin-top:16px}
+ .cosmic-hero .space-primary{min-height:44px}
+ .home-film{bottom:18px;gap:12px}.home-film img{width:40px;height:56px}.home-film strong{font-size:22px}.home-film .film-arrow{font-size:15px}
+ .earth-entry{right:auto;left:var(--home-edge);top:26%;bottom:auto;font-size:14px}
+ .star-tools{top:2px}
+ #entryChoice:not([hidden]){gap:6px;justify-content:space-between}#entryChoice #entryTitle{display:none}
+ #entryChoice .anc-entry-option{padding:0 9px}#entryChoice .anc-entry-option strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.home-film,.cosmic-hero .space-primary{transition:none}}
+.home-film .film-frames{display:flex;align-items:center;gap:2px}
+.home-film .film-frames img{width:54px;height:84px}
+.star-tools:not([open]) summary{padding:0 13px;background:var(--home-sky);color:var(--home-ink)}
+.earth-entry{background:var(--home-sky);padding:12px 14px}
+body:has(#portfolioEntryGate:not([hidden])) :is(.space-actions,.home-film,.earth-entry,.star-tools,.home-shortcuts,.mobile-menu-toggle,#pianoRail,#motionToggle,#drawDock){visibility:hidden}
+@media(max-width:900px){
+ .home-film .film-frames img{width:32px;height:48px}
+ .earth-entry{background:transparent;padding-inline:3px}
+ .cosmic-hero #solarCanvas{touch-action:pan-y pinch-zoom}
+}
+/* The hero holds one continuous shot. The rest of the portfolio scrolls normally. */
+html,body{overflow-x:clip}
+.orbit-journey{--orbit-header:66px;position:relative}
+.orbit-journey{
+ --sleeve-stride:clamp(310px,58svh,620px);
+ --launch-distance:clamp(200px,38svh,390px);
+ --record-distance:clamp(720px,142svh,1460px);
+ --landing-distance:clamp(250px,47svh,480px);
+}
+.orbit-journey.flight-enabled{height:calc(100svh - var(--orbit-header) + var(--launch-distance) + 8 * var(--sleeve-stride) + var(--record-distance) + var(--landing-distance))}
+.orbit-measure{position:absolute;inset:0 auto auto 0;width:var(--launch-distance);height:var(--landing-distance);margin-bottom:var(--record-distance);visibility:hidden;pointer-events:none}
+@media(max-width:700px){.orbit-journey{--sleeve-stride:clamp(335px,69svh,650px)}}
+.orbit-journey .cosmic-hero{position:sticky;top:var(--orbit-header);height:calc(100svh - var(--orbit-header))!important;min-height:460px!important;max-height:none!important;--opening:1;--planet:1;--ending:0;--copy-lift:0px}
+.cosmic-hero .near-dust{position:absolute;left:0;top:0;width:2200px!important;height:1430px!important;max-width:none!important;transform-origin:0 0;pointer-events:none;z-index:1;opacity:var(--planet);mix-blend-mode:screen}
+.cosmic-hero:not([data-solar-mode="focus"][data-selected-planet="EARTH"]) .near-dust{visibility:hidden}
+.cosmic-hero[data-solar-mode="focus"][data-selected-planet="EARTH"] #planetSurfaceCanvas{filter:brightness(.98) saturate(1.10);opacity:var(--planet)}
+.cosmic-hero .space-copy{top:34%!important;left:var(--home-edge)!important;width:49%;opacity:var(--opening);transform:translateY(var(--copy-lift))}
+.cosmic-hero .space-copy h1{font:650 clamp(70px,7.5vw,138px)/.94 "Bahnschrift","Arial",var(--sans)!important;letter-spacing:-.062em!important;word-spacing:-.04em;text-transform:uppercase}
+.cosmic-hero .space-intro{font:400 clamp(16px,1.23vw,21px)/1.65 var(--sans)!important;margin-top:25px;color:#e5e7e9}
+.cosmic-hero .space-actions{margin-top:22px}
+.cosmic-hero .space-primary,.ending-copy button{border-radius:30px;background:#e8e9e5;color:#111519;font:600 14px var(--sans);min-height:42px;padding:0 19px;gap:18px}
+.cosmic-hero .home-film{bottom:4.8%;opacity:var(--opening)}
+.cosmic-hero .home-film strong{font:550 22px/1.25 var(--sans);letter-spacing:.01em}
+.cosmic-hero .home-film .film-frames img{width:35px;height:49px}
+.cosmic-hero .earth-entry{right:19%;bottom:17%;font:14px var(--sans);color:#f2ece4;background:#090e14d9;border-radius:32px;padding:12px 16px;opacity:var(--opening)}
+.star-tools:not([open]) summary{border-radius:32px;background:#090e14ce}
+.journey-next{position:absolute;z-index:6;left:50%;bottom:4.8%;transform:translateX(-50%);min-height:44px;padding:8px 13px;display:flex;align-items:center;gap:9px;font:14px var(--sans);color:#f2f1ec;background:transparent;border:0;cursor:pointer}
+.journey-next>span:first-child{font-size:21px}
+.sleeve-space,.flight-ending{position:absolute;inset:0;pointer-events:none}
+.sleeve-space{z-index:2;overflow:hidden}
+.orbit-sleeve{position:absolute;width:200px;height:200px;left:0;top:0;transform-origin:0 0;object-fit:cover;backface-visibility:hidden;box-shadow:0 12px 34px #0006}
+.flight-ending{z-index:3;opacity:var(--ending)}
+.flight-ending:not([inert]) :is(a,button){pointer-events:auto}
+.ending-copy{position:absolute;left:var(--home-edge);top:30%;width:43%}
+.ending-copy h2{font:600 clamp(64px,7.8vw,134px)/.89 "Bahnschrift",Arial,var(--sans);letter-spacing:-.055em;color:var(--home-ink);margin:0}
+.ending-copy p{margin:25px 0 17px;max-width:23em;color:#e7e9ea;font:17px/1.6 var(--sans)}
+.ending-copy button{border:0;cursor:pointer}
+.ending-copy a{display:inline-flex;align-items:center;min-height:44px;margin-left:16px;font:14px var(--sans);color:#dbe2e7}
+.film-screen{position:absolute;right:15%;top:8%;height:77%;aspect-ratio:9/16;margin:0;transform:perspective(1400px) rotateY(-8deg) scale(var(--screen-scale,1));transform-origin:50% 60%}
+.film-screen img{width:100%;height:100%;object-fit:cover}
+body:has(#portfolioEntryGate:not([hidden])) .journey-next{visibility:hidden}
+@media(max-width:900px){
+ .orbit-journey{--orbit-header:58px}
+ .orbit-journey .cosmic-hero{min-height:530px!important}
+ .cosmic-hero .space-copy{top:50%!important;width:calc(100% - 2 * var(--home-edge))}
+ .cosmic-hero .space-copy h1{font-size:clamp(44px,13.1vw,100px)!important}
+ .cosmic-hero .space-intro{font-size:16px!important;margin-top:17px}
+ .cosmic-hero .space-actions{margin-top:15px}
+ .cosmic-hero .earth-entry{right:8%;left:auto;top:34%;bottom:auto}
+ .cosmic-hero .home-film{bottom:3%;gap:8px}.cosmic-hero .home-film .film-arrow{display:none}
+ .cosmic-hero .home-film .film-frames img{width:24px;height:35px}
+ .cosmic-hero .home-film strong{font-size:17px}.cosmic-hero .home-film span span{font-size:12px}
+ .journey-next{bottom:11%;left:var(--home-edge);padding-left:0;transform:none}
+ .ending-copy{top:53%;width:calc(100% - 2 * var(--home-edge))}
+ .ending-copy h2{font-size:clamp(48px,11.5vw,84px);line-height:.96}
+ .ending-copy h2 br{display:none}.ending-copy h2 br::after{content:' '}
+ .ending-copy p{font-size:15px;margin:12px 0}
+ .film-screen{height:47%;right:17%;top:3%;transform:perspective(1000px) rotateY(-9deg) scale(var(--screen-scale,1))}
+}
+@media(max-height:700px) and (max-width:900px){
+ .cosmic-hero .space-copy{top:42%!important}
+ .journey-next{bottom:2.2%;left:50%;transform:translateX(-50%);font-size:12px}
+ .cosmic-hero .home-film .film-frames{display:none}
+ .ending-copy{top:47%}.film-screen{height:42%}
+}
+@media(prefers-reduced-motion:reduce){.orbit-journey.flight-enabled{height:auto}.journey-next{display:none}}
+
+.film-screen video:not([hidden]){position:absolute;inset:0;width:100%;height:100%;background:#060810;object-fit:contain;pointer-events:auto}
+body.home-in-view :is(.part-rail,#backToTop){visibility:hidden}
+.journey-next[hidden]{display:none}
+
+.sleeve-caption{position:absolute;z-index:3;left:50%;transform:translateX(-50%);display:flex;align-items:baseline;gap:13px;white-space:nowrap;color:#ececea;pointer-events:none}
+.sleeve-caption[hidden]{display:none}
+.orbit-reader{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.orbit-journey:not(.flight-enabled) .orbit-reader{display:none}
+.sleeve-index{font:13px/1.25 Consolas,monospace;letter-spacing:.08em;color:#bbc1c7}
+.sleeve-name{font:600 17px/1.35 var(--sans)}
+.ending-artist{display:block;margin-bottom:14px;color:#c9d6d9;font:600 16px/1 var(--sans);letter-spacing:.16em}
+@media(max-width:700px){
+ .sleeve-caption{gap:11px}.sleeve-name{font-size:16px}.sleeve-index{font-size:12px}
+ .ending-artist{font-size:13px;margin-bottom:8px}
+}
+
+.cosmic-hero[data-tour-mode] #planetSurfaceCanvas{opacity:1!important;filter:none!important}
+.cosmic-hero[data-tour-mode] .near-dust{visibility:hidden}
+.world-caption{position:absolute;z-index:3;left:var(--home-edge);top:37%;pointer-events:none;color:var(--home-ink)}
+.world-caption h2,.album-heading{margin:0;font:650 clamp(66px,7.7vw,147px)/.96 "Bahnschrift",Arial,var(--sans);letter-spacing:-.062em;color:#f1f2f1}
+.world-caption p{margin:17px 0 0;font:400 clamp(16px,1.3vw,21px)/1.6 var(--sans);color:#c9d1d6}
+.world-caption[hidden],.album-stage[hidden],.still-album[hidden]{display:none}
+.album-stage{position:absolute;inset:0;pointer-events:none;z-index:2;isolation:isolate}
+.album-heading{position:absolute;z-index:1;top:44%;left:50%;transform:translate(-50%,-50%);font-size:clamp(68px,12vw,200px)}
+.still-album{position:relative;background:#050912;color:#f4f4ef;padding:70px var(--home-edge)}
+.still-album .album-stage,.still-album .album-heading,.still-album .sleeve-space,.still-album .flight-ending,.still-album .ending-copy,.still-album .film-screen{position:static;transform:none;opacity:1;visibility:visible}
+.still-album .album-stage{display:flex;flex-direction:column-reverse;gap:24px}
+.still-album .album-heading{font-size:clamp(50px,7vw,110px)}
+.still-album .sleeve-space{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;overflow:visible}
+.still-album .orbit-sleeve{position:static;width:100%;height:auto;aspect-ratio:1;transform:none}
+.still-album .flight-ending{display:flex;align-items:center;gap:8%;margin-top:56px;pointer-events:auto}
+.still-album .ending-copy{width:54%}.still-album .film-screen{position:relative;width:min(32%,310px);height:auto}
+@media(max-width:900px){
+ .world-caption{top:61%;left:var(--home-edge)}.world-caption h2{font-size:clamp(49px,13vw,100px)}
+ .world-caption p{margin-top:9px;font-size:16px}
+ .still-album .sleeve-space{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .still-album .flight-ending{display:grid;gap:26px}.still-album .ending-copy{width:100%}.still-album .film-screen{width:min(76%,310px)}
+}
+
+.return-cover{position:absolute;z-index:8;left:var(--home-edge);bottom:10%;min-height:44px;padding:0 20px;background:#e8e9e5;color:#10171e;border:0;border-radius:24px;cursor:pointer;font:600 15px var(--sans)}
+.return-cover[hidden]{display:none}
+.cosmic-hero[data-map-active] :is(.space-copy,.earth-entry,.home-film,.journey-next,.world-caption,.album-stage,.flight-ending){display:none!important}
+.cosmic-hero[data-map-active] #solarCanvas{touch-action:none}
+.ending-copy .film-details{margin-left:12px;background:transparent;color:#e4e8ed;text-decoration:underline;text-underline-offset:4px;padding:0}
+
+.cosmic-hero .space-copy h1 {
+  font: 600 clamp(70px, 7.2vw, 122px)/1.12 "Microsoft YaHei", var(--sans) !important;
+  letter-spacing: -.045em !important;
+}
+.cosmic-hero .home-signature {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--home-dim);
+  font: 500 14px/1.2 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.cosmic-hero .space-intro { margin-top: 20px; line-height: 1.75 !important; }
+.cosmic-hero :is(.space-primary,.home-film,.earth-entry):focus-visible { outline: 2px solid var(--home-action); outline-offset: 4px; }
+@media (max-width: 900px) {
+  .cosmic-hero .space-copy h1 { font-size: clamp(46px, 12vw, 72px) !important; }
+  .cosmic-hero .home-signature { margin-bottom: 8px; font-size: 12px; }
+  .cosmic-hero .space-intro { margin-top: 12px; }
+}
+
+/* The guest homepage is one viewport until the visitor chooses an experience. */
+.orbit-journey[data-browsing] ~ #mirrorFinal.mirror-static {display:none}
+.orbit-journey[data-browsing] .cosmic-hero:not([data-map-active]) #solarCanvas {touch-action:pan-y pinch-zoom}
+
+.view-controls {position:absolute;z-index:7;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;color:#e4e9ed;font:14px/1.3 var(--sans)}
+.view-controls label,.planet-step {display:flex;align-items:center;background:#0b1018f2;border:1px solid #54606a;border-radius:5px}
+.view-controls label span {padding-left:12px;color:#b9c3ca;font-size:12px}
+.view-controls select,.planet-step button {min-height:44px;color:inherit;background:transparent;border:0;font:inherit;cursor:pointer}
+.view-controls select {padding:0 8px;color-scheme:dark}
+.view-controls option {background:#10141c}
+.planet-step button {width:44px;font-size:21px}
+.planet-step button:disabled {opacity:.35;cursor:default}
+.planet-step output {min-width:4.6em;text-align:center}
+.view-controls[hidden],.planet-step[hidden],.cosmic-hero[data-map-active] .view-controls,body:has(#portfolioEntryGate:not([hidden])) .view-controls {display:none}
+@media(max-width:900px){
+ .view-controls {left:var(--home-edge);transform:none;bottom:12%;gap:6px}
+ .cosmic-hero[data-planet-viewer] .view-controls {bottom:8%}
+ .cosmic-hero[data-planet-viewer] .world-caption {top:58%}
+}
+@media(max-height:580px) and (orientation:landscape){.view-controls{left:50%;transform:translateX(-50%);bottom:2%}}
+
+@font-face{font-family:Orbit Mono;src:url(assets/listening-orbit/type/DejaVuSansMono.woff) format("woff");font-display:swap}
+@font-face{font-family:Orbit Serif;src:url(assets/listening-orbit/type/DejaVuSerif.woff) format("woff");font-display:swap}
+@font-face{font-family:Orbit Serif;src:url(assets/listening-orbit/type/DejaVuSerif-Italic.woff) format("woff");font-style:italic;font-display:swap}
+@font-face{font-family:Orbit Serif;src:url(assets/listening-orbit/type/DejaVuSerif-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Orbit Cut;src:url(assets/listening-orbit/type/DejaVuSans-BoldOblique.woff) format("woff");font-weight:700;font-style:oblique;font-display:swap}
+.world-caption[data-body] h2{color:var(--body-ink);transform-origin:left center;font-synthesis:none}
+.world-caption[data-body=sun]{--body-ink:#ffce65}
+.world-caption[data-body=sun] h2{font-family:"Orbit Serif",Georgia,serif;font-weight:400;letter-spacing:.055em}
+.world-caption[data-body=mercury]{--body-ink:#c7d1dc}
+.world-caption[data-body=mercury] h2{font-family:"Orbit Mono",monospace;font-weight:400;letter-spacing:-.065em;transform:scaleX(.85)}
+.world-caption[data-body=venus]{--body-ink:#ffc0aa}
+.world-caption[data-body=venus] h2{font:italic 400 clamp(68px,8.3vw,150px)/1.04 "Orbit Serif",Georgia,serif;letter-spacing:-.045em}
+.world-caption[data-body=earth]{--body-ink:#85caff}
+.world-caption[data-body=earth] h2{font:500 clamp(50px,6.7vw,118px)/1.05 var(--sans);letter-spacing:.12em}
+.world-caption[data-body=mars]{--body-ink:#ff9a78}
+.world-caption[data-body=mars] h2{font-family:"Orbit Cut",sans-serif;font-weight:700;font-style:oblique;letter-spacing:-.075em}
+.world-caption[data-body=jupiter]{--body-ink:#edba92}
+.world-caption[data-body=jupiter] h2{font-family:"Orbit Serif",Georgia,serif;font-weight:700;letter-spacing:-.075em;transform:scaleX(.95)}
+.world-caption[data-body=saturn]{--body-ink:#e4d49e}
+.world-caption[data-body=saturn] h2{font-family:"Orbit Serif",Georgia,serif;font-weight:400;letter-spacing:.08em;transform:scaleY(.83)}
+.world-caption[data-body=uranus]{--body-ink:#8fe7db}
+.world-caption[data-body=uranus] h2{font-family:"Segoe UI Light",var(--sans);font-weight:300;letter-spacing:.16em}
+.world-caption[data-body=neptune]{--body-ink:#b3b8ff}
+.world-caption[data-body=neptune] h2{font-family:"Orbit Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.065em}
+.cosmic-hero[data-planet-viewer]:not([data-map-active]) #homeFilm{opacity:1;pointer-events:auto}
+.feint-feature{display:flex;align-items:center;gap:clamp(22px,4vw,64px);padding:clamp(20px,3.4vw,52px);background:#10151e;color:#efede4;margin:26px 0}
+.feint-feature-art{display:flex;align-items:center;isolation:isolate;width:35%;flex:none}
+.feint-feature-art img{width:39%;aspect-ratio:1;object-fit:cover}
+.feint-feature-art img:first-child{z-index:2;transform:rotate(-7deg)}
+.feint-feature-art img+img{margin-left:-9%;transform:rotate(3deg)}
+.feint-feature-art img:last-child{transform:rotate(10deg)}
+.feint-feature h3{margin:0;font:600 clamp(24px,3vw,55px)/1.12 var(--sans)}
+.feint-feature h3 i{display:block;font:italic 400 .78em/1.3 Georgia,serif}
+.feint-feature p{margin:10px 0 5px;font:14px/1.6 var(--sans);color:#c6cbd1}
+.feint-feature button{min-height:44px;padding:0;margin-right:20px;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:650px){.feint-feature{gap:15px;padding:20px 15px}.feint-feature-art{width:25%}.feint-feature button{margin-right:12px}.feint-feature p{font-size:13px}.world-caption[data-body=earth] h2{font-size:clamp(42px,11vw,68px)}}
+
+.world-caption[data-body] p{color:color-mix(in srgb,var(--body-ink) 38%,#d4d9df)}
+
+#weekndTracks{display:block;flex:0 1 auto;max-height:65svh;overflow-y:auto;scrollbar-color:#79564d #17090b}
+#weekndTracks li{display:block}
+#weekndTracks a{min-height:44px;text-decoration:none}
+#weekndTracks b{font-size:13px;white-space:normal}
+#weekndTracks small{font:11px var(--sans);color:#ceb59a}
+#weekndTracks i{opacity:.8}
+.weeknd-set-head #weekndSelected{white-space:normal}
+.weeknd-foot a{text-underline-offset:3px;text-decoration:underline}
+
+.earth-orbiter{position:absolute;left:0;top:0;z-index:1;pointer-events:none;background-size:800% 400%;background-repeat:no-repeat}
+.earth-orbiter[hidden],.cosmic-hero[data-map-active] .earth-orbiter,
+.cosmic-hero:not([data-flight-scene="earth"]):not([data-flight-planet="earth"]) .earth-orbiter,
+.cosmic-hero[data-flight-scene="earth"]:not([data-selected-planet="EARTH"]) .earth-orbiter{display:none}
+
+.orbit-journey .cosmic-hero[data-planet-viewer]{
+ height:calc(100dvh - var(--orbit-header))!important;min-height:0!important
+}
+@media (min-width:620px) and (max-width:900px) and (max-height:620px){
+ .cosmic-hero[data-planet-viewer] .world-caption{top:38%}
+ .cosmic-hero[data-planet-viewer] .world-caption h2{font-size:clamp(36px,6.1vw,55px)}
+ .cosmic-hero[data-planet-viewer] .view-controls{left:50%;bottom:3%;transform:translateX(-50%)}
+}
+@media (max-width:619px){
+ .cosmic-hero[data-planet-viewer] .view-controls{bottom:clamp(53px,8%,72px);left:var(--home-edge);transform:none}
+ .cosmic-hero[data-planet-viewer] .view-controls label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ .cosmic-hero[data-planet-viewer] .world-caption h2{font-size:clamp(37px,min(12vw,8.5dvh),76px)}
+}
+
+.near-asteroids{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.cosmic-hero[data-tour-mode]:not([data-map-active]) .near-asteroids{display:block}
+.near-asteroids{width:100%;height:100%}
+
+#lunarViewer{position:fixed;inset:0;width:min(1100px,96vw);height:min(880px,94dvh);max-width:100vw;max-height:100dvh;margin:auto;padding:0;box-sizing:border-box;background:#080b10;color:#e3e4e7;border:1px solid #34404b;border-radius:8px;font-family:var(--sans);overscroll-behavior:contain;overflow:auto}
+#lunarViewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lunarViewer::backdrop{background:#020409eb}
+body:has(#lunarViewer[open]){overflow:hidden}
+.lunar-head,.lunar-foot{padding:12px clamp(14px,3vw,32px)}
+.lunar-head{display:flex;align-items:center;justify-content:space-between}
+.lunar-head h2{margin:0;font:500 clamp(23px,3vw,36px)/1.2 var(--sans);color:#eef0f2}
+#lunarViewer button{min-width:44px;min-height:40px;padding:0 12px;background:#141b24;color:inherit;border:1px solid #4c5761;border-radius:5px;cursor:pointer;font:500 14px var(--sans)}
+#lunarViewer button:disabled{opacity:.36;cursor:default}
+.lunar-stage{min-height:0;overflow:hidden;position:relative;background:#030507;touch-action:none;user-select:none}
+.lunar-stage img{position:absolute;top:50%;left:50%;max-width:none;max-height:none;pointer-events:none}
+.lunar-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.lunar-controls{display:flex;align-items:center;gap:5px}
+.lunar-controls output{min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+#lunarHint,.lunar-foot a{margin:0;font-size:12px;color:#aab7c2}
+.lunar-foot a{margin-left:auto}
+@media(max-width:600px){#lunarViewer{width:100vw;height:100dvh;border:0;border-radius:0}.lunar-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}.lunar-controls{width:100%}}
+
+.surface-nav{position:absolute;top:10px;left:var(--home-edge);z-index:6;display:none;gap:5px}
+.cosmic-hero:is([data-map-active],[data-tour-mode],[data-flight-scene=earth],[data-planet-viewer]) .surface-nav{display:flex}
+.surface-nav button{display:flex;align-items:center;gap:5px;min-height:44px;border:1px solid #969fa541;border-radius:22px;padding:0 12px;color:#e7e9ed;background:#080d15dd;font:500 14px var(--sans);cursor:pointer}
+#lunarOpen{padding-left:6px}.surface-nav img{border-radius:50%}
+#earthMoon{display:none;position:absolute;left:46%;top:17%;width:clamp(38px,4.6vw,70px);aspect-ratio:1;background:transparent;border:0;padding:0;z-index:2;cursor:pointer}
+#earthMoon img{display:block;width:100%;mix-blend-mode:screen}
+.cosmic-hero:not([data-map-active]):is([data-flight-scene=earth][data-selected-planet=EARTH],[data-flight-planet=earth]) #earthMoon{display:block}
+@media(max-width:900px){#earthMoon{left:12%;top:18%}.surface-nav{top:3px}.surface-nav button{padding:0 9px;font-size:13px}}
+#surfaceViewer{position:fixed;inset:0;width:min(1120px,97vw);height:min(900px,95dvh);max-width:100vw;max-height:100dvh;box-sizing:border-box;margin:auto;padding:0;color:#edf0f2;background:#080b10;border:1px solid #3d444c;border-radius:8px;font:400 15px var(--sans);overscroll-behavior:contain}
+#surfaceViewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+#surfaceViewer::backdrop{background:#020409e8}
+body:has(#surfaceViewer[open]){overflow:hidden}
+.atlas-head,.atlas-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px clamp(12px,3vw,26px)}
+#surfaceViewer .atlas-head{position:static;background:transparent;height:auto;border:0}
+.atlas-head h2{margin:0 auto 0 0;font:500 clamp(21px,3vw,34px)/1.1 var(--sans)}
+#surfaceViewer :is(button,select){min-height:42px;padding:0 12px;background:#111820;border:1px solid #49545e;border-radius:5px;color:inherit;font:500 14px var(--sans);cursor:pointer}
+#surfaceViewer button:disabled{opacity:.4}
+.atlas-stage{min-height:0;position:relative;background:#030509;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.atlas-stage:active{cursor:grabbing}.atlas-stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+#atlasStatus{position:absolute;top:50%;width:100%;text-align:center;pointer-events:none}
+#atlasScale{width:clamp(70px,12vw,165px);accent-color:#bdcedb}
+#atlasValue{min-width:3.1em;font-variant-numeric:tabular-nums}
+#atlasHint{margin:0;padding:0 clamp(12px,3vw,26px) 14px;color:#b4bec7;font-size:13px}
+@media(max-width:600px){#surfaceViewer{width:100vw;height:100dvh;border:0;border-radius:0}.atlas-controls{gap:5px;padding:8px 12px}.atlas-head{padding:8px 12px}#atlasHint{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+.atlas-notes{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin:0 clamp(12px,3vw,26px) 12px}
+.atlas-notes #atlasHint{padding:0}.atlas-notes small,.atlas-notes a{color:#9da9b4;font:11px/1.5 var(--sans)}
+
+.atlas-stage{isolation:isolate}
+.atlas-stage>canvas:first-child{z-index:1}
+.atlas-stage>.atlas-orbit-back{z-index:0;pointer-events:none}
+.atlas-stage>.near-asteroids{z-index:2;pointer-events:none}
+.atlas-stage #atlasStatus{z-index:3}

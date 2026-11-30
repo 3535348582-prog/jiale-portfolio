@@ -1,0 +1,15 @@
+{
+  "source": "media/feint-solace-4k-web.mp4",
+  "pts": 522240,
+  "timeBase": "1/15360",
+  "seconds": 34.0,
+  "width": 2160,
+  "height": 3840,
+  "framesDecodedFromTail": 150,
+  "meanLuma": 0.0,
+  "lumaExtrema": [
+    0,
+    0
+  ],
+  "sha256": "76d93c73116ce117e73bd7eb4f88cbbbd84a26821fadf4e2da1baeec00ecbbe1"
+}

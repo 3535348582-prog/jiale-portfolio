@@ -15,3 +15,15 @@
 ## FEINT 音乐影像
 
 个人致意作品，非 Feint 官方宣传片。配乐为 Feint & Laura Brehm — Solace；发行封面归对应艺人与厂牌权利人。本次用于作者作品集展示，不对第三方音乐和封面授予再利用许可。
+
+首屏静态地球图像 `assets/earth-portrait.webp` 以本项目已有的 Solar System Scope 地球昼面、夜面和云图重新投影与打光生成。原始纹理署名与许可见 [planet-textures/ATTRIBUTION.txt](planet-textures/ATTRIBUTION.txt)。
+
+## FEINT 滚动片段（本地 Demo）
+
+封面来自作者原有 FEINT 素材工程。12 张封面的曲名与发行页列于 [artwork.json](assets/listening-orbit/artwork.json)。片末画面截取自原站 34 秒成片。光带由该成片音轨的分段均方根振幅与程序化尘埃共同生成，星野为程序生成。参考站的图像与代码未用于页面。
+
+八张行星封面使用 [Solar System Scope / INOVE](https://www.solarsystemscope.com/textures/) 的行星纹理（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），经过球面投影、配色、颗粒与排版处理，仅用于此 Demo 的滚动导览。
+
+太阳与行星系列使用上列 Solar System Scope 纹理重新投影与印刷调色。首屏飞船由 FEINT 4K 工程的 ShipGeometry 模型与表面材质渲染。结尾静帧来自作品第 21 秒。
+
+坠镜章节本地包含 GSAP 3.13.0 和 ScrollTrigger，版权归 GreenSock 所有，见 [GSAP Standard License](https://gsap.com/standard-license/)。专辑图来源见 assets/listening-orbit/artwork.json。尾帧从本站 FEINT 原片实际解码。

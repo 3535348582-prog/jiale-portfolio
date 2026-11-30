@@ -1,6 +1,6 @@
 .mobile-menu-toggle{display:none}
 @media(min-width:761px){.cosmic-hero .orbit-footer{bottom:24px!important}}
-@media(max-width:1100px){
+@media screen{
   header.mobile-nav-ready .nav{min-height:64px;position:relative;justify-content:space-between;overflow:visible}
   header.mobile-nav-ready .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:84px;min-height:44px;border:1px solid #46657f;background:#0a1624;color:#dfeaf6;font:14px var(--sans);cursor:pointer}
   header.mobile-nav-ready .navlinks{display:none!important}

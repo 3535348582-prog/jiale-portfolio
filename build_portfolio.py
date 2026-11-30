@@ -119,6 +119,8 @@ for marker, source, tag, closing in (
     ('GUESTBOOK_SCRIPT', '_guestbook.js', 'script', '</body>'),
     ('ANONYMOUS_COMMENTS_STYLE', '_anonymous_comments.css', 'style', '</head>'),
     ('ANONYMOUS_COMMENTS_SCRIPT', '_anonymous_comments.js', 'script', '</body>'),
+    ('HOME_STYLE', '_home.css', 'style', '</head>'),
+    ('HOME_SCRIPT', '_home.js', 'script', '</body>'),
 ):
     template = re.sub(r'<!--__' + marker + r'__-->.*?<!--/__' + marker + r'__-->', '', template, flags=re.S)
     fragment = '<!--__' + marker + '__--><' + tag + '>' + (ROOT / source).read_text(encoding='utf-8') + '</' + tag + '><!--/__' + marker + '__-->'
@@ -176,6 +178,9 @@ for relative in pov_warp_resources:
     destination = asset_dir / relative
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, destination)
+shutil.copyfile(ROOT/'assets/earth-portrait.webp', asset_dir/'earth-portrait.webp')
+shutil.copytree(ROOT/'assets/listening-orbit',asset_dir/'listening-orbit',dirs_exist_ok=True)
+shutil.copytree(ROOT/'assets/mirror',asset_dir/'mirror',dirs_exist_ok=True)
 weeknd_dir = asset_dir / 'weeknd'
 weeknd_dir.mkdir(exist_ok=True)
 for photo in (ROOT / 'project-assets/weeknd').glob('*.jpg'):
@@ -214,7 +219,10 @@ for old in case_dir.iterdir():
 for key,info in case_sources.items():
     shutil.copyfile(ROOT/'project-assets'/info['file'],case_dir/info['file'])
     hosted['caseAssets'][key]='assets/cases/'+info['file']
-(dist / 'index.html').write_text(render(hosted),encoding='utf-8')
+# Keep hosted HTML byte-identical across Windows and Linux builds.
+with (dist / 'index.html').open('w', encoding='utf-8', newline='\r\n') as output:
+    output.write(render(hosted))
+shutil.copyfile(ROOT / 'CNAME', dist / 'CNAME')
 shutil.copyfile(ROOT/'planet-textures/ATTRIBUTION.txt',asset_dir/'PLANET_TEXTURES_CREDITS.txt')
 manifest = {'internships':len(payload['personal']['internships']), 'travel_countries':3, 'projects':len(projects), 'awards':len(awards), 'videos':len(videos), 'email':'3535348582@qq.com', 'html_bytes':(dist / 'index.html').stat().st_size, 'online_html_bytes':(dist / 'index.html').stat().st_size, 'sha256':hashlib.sha256((dist / 'index.html').read_bytes()).hexdigest(), 'self_contained':False, 'remote_video_note':'All media is local under assets/.'}
 manifest['omitted_missing_legacy_resources'] = missing_legacy_resources

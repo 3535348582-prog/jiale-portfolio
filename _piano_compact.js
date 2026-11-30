@@ -196,7 +196,7 @@
       const opacity = preference === 'open' ? 1 : zone === 'hero' ?
         Math.max(0, Math.min(1, (heroRect.bottom - 120) / Math.min(320, heroRect.height * .4))) : 0;
       rail.style.setProperty('--cp-reading-opacity', String(opacity));
-      fold(preference === 'closed' || (preference !== 'open' && zone !== 'hero'));
+      fold(preference !== 'open');
     }
     function scheduleReadingMode() {
       if (!pending) { pending = true; requestAnimationFrame(updateReadingMode); }

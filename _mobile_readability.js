@@ -2,7 +2,7 @@
   'use strict';
   const header = document.querySelector('header'), nav = header?.querySelector('.navlinks');
   if (!nav || header.classList.contains('mobile-nav-ready')) return;
-  const mq = matchMedia('(max-width:1100px)');
+  const mq = matchMedia('screen');
   const toggle = document.createElement('button');
   toggle.type = 'button'; toggle.className = 'mobile-menu-toggle';
   nav.id ||= 'portfolioMainNavigation';

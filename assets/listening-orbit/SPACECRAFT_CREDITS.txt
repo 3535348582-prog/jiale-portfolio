@@ -1,0 +1,7 @@
+Earth-orbit artwork for the local portfolio demo
+Station: International Space Station 3D Model, NASA Visualization Technology Applications and Development (VTAD).
+https://science.nasa.gov/resource/international-space-station-3d-model/
+Satellite: Aqua (C), NASA / Christopher R. Meaney.
+https://science.nasa.gov/3d-resources/aqua-c/
+The spacecraft in the background uses the existing FEINT ship geometry.
+The three models were lit and rendered to transparent view atlases for use at poster scale.
