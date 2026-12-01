@@ -223,6 +223,9 @@ for key,info in case_sources.items():
 with (dist / 'index.html').open('w', encoding='utf-8', newline='\r\n') as output:
     output.write(render(hosted))
 shutil.copyfile(ROOT / 'CNAME', dist / 'CNAME')
+for download in (ROOT / 'assets' / 'release-downloads').iterdir():
+    if download.is_file():
+        shutil.copyfile(download, dist / download.name)
 shutil.copyfile(ROOT/'planet-textures/ATTRIBUTION.txt',asset_dir/'PLANET_TEXTURES_CREDITS.txt')
 manifest = {'internships':len(payload['personal']['internships']), 'travel_countries':3, 'projects':len(projects), 'awards':len(awards), 'videos':len(videos), 'email':'3535348582@qq.com', 'html_bytes':(dist / 'index.html').stat().st_size, 'online_html_bytes':(dist / 'index.html').stat().st_size, 'sha256':hashlib.sha256((dist / 'index.html').read_bytes()).hexdigest(), 'self_contained':False, 'remote_video_note':'All media is local under assets/.'}
 manifest['omitted_missing_legacy_resources'] = missing_legacy_resources
