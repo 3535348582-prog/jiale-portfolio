@@ -180,6 +180,21 @@ for relative in pov_warp_resources:
     shutil.copyfile(source, destination)
 shutil.copyfile(ROOT/'assets/earth-portrait.webp', asset_dir/'earth-portrait.webp')
 shutil.copytree(ROOT/'assets/listening-orbit',asset_dir/'listening-orbit',dirs_exist_ok=True)
+# Reassemble the interactive voyage from manageable repository blobs. Validate
+# its full contents before replacing the built asset so missing or altered
+# fragments cannot silently produce a broken page.
+voyage_parts = ROOT / 'assets/voyage-parts'
+voyage_fragments = [voyage_parts / f'earth-voyage.part-{i:02d}' for i in range(19)]
+if any(not part.is_file() for part in voyage_fragments):
+    raise FileNotFoundError('The interactive voyage is missing a source fragment')
+voyage_bytes = b''.join(part.read_bytes() for part in voyage_fragments)
+voyage_hash = '1a756aa8a363d870b37c4d185a5a457026daaa8d47607aa2a18b4d58bdd820e5'
+if hashlib.sha256(voyage_bytes).hexdigest() != voyage_hash:
+    raise ValueError('The interactive voyage source fragments did not pass the SHA-256 check')
+voyage_output = asset_dir / 'listening-orbit/earth-voyage.html'
+voyage_temporary = voyage_output.with_suffix('.html.tmp')
+voyage_temporary.write_bytes(voyage_bytes)
+voyage_temporary.replace(voyage_output)
 shutil.copytree(ROOT/'assets/mirror',asset_dir/'mirror',dirs_exist_ok=True)
 weeknd_dir = asset_dir / 'weeknd'
 weeknd_dir.mkdir(exist_ok=True)

@@ -714,7 +714,7 @@ html.pov-tunnel-managed #warpCanvas,html.pov-tunnel-managed #warpLabel{visibilit
 html.pov-travelling .dd-dock, html.pov-travelling #musicDock, html.pov-travelling .planet-dock,
 html.pov-travelling .orbit-panel, html.pov-travelling .solar-toolbar, html.pov-travelling .part-rail{backdrop-filter:none}
 </style><!--/__POV_WARP_STYLE__--><link rel="stylesheet" href="assets/mirror/chapter.css"><script src="assets/mirror/vendor/gsap.min.js"></script><script src="assets/mirror/vendor/ScrollTrigger.min.js"></script><script src="assets/mirror/glass.js"></script><script src="assets/mirror/chapter.js"></script><script src="assets/listening-orbit/meteor.js"></script><script src="assets/listening-orbit/debris.js"></script><script defer src="assets/listening-orbit/moon-viewer.js"></script><script defer src="assets/listening-orbit/surface-detail.js"></script><script defer src="assets/listening-orbit/globe-explorer.js"></script>
-</head>
+<link rel="stylesheet" href="assets/listening-orbit/earth-voyage-host.css"><script defer src="assets/listening-orbit/earth-voyage-host.js"></script></head>
 <body>
 <a class="skip" href="#projects">跳到项目</a>
 <header><div class="wrap nav"><a aria-label="沈佳乐个人主页" class="brand" href="#top"><span class="brandmark">js.</span><span>沈佳乐 <small>JIALE SHEN</small></span></a><div class="home-shortcuts"><a id="tourProjects" href="#projects" data-zh="直达作品" data-en="View work">直达作品</a><a href="#experience" data-zh="实习经历" data-en="Experience">实习经历</a></div><nav aria-label="主导航" class="navlinks"><a href="#direction">关于我</a><a href="#education">教育背景</a><a href="#projects">代表项目</a><a href="#skills">技能</a><a href="#videos">视频作品</a><a href="#awards">获奖记录</a><a href="#experience">实习经历</a><a href="#journey">世界足迹</a><a class="contact-nav" href="#contact">联系我 ↗</a><button aria-label="Switch to English" class="lang-toggle" id="languageToggle">EN</button></nav></div><div class="progress" id="progress"></div></header>
@@ -740,8 +740,9 @@ html.pov-travelling .orbit-panel, html.pov-travelling .solar-toolbar, html.pov-t
 </div>
 <button class="home-film" id="homeFilm" type="button"><span class="film-frames" aria-hidden="true"><img src="assets/listening-orbit/feint-cover-flight.webp" alt=""><img src="assets/cases/feint-archive.jpg" alt=""></span><span><strong data-zh="看 FEINT" data-en="View FEINT">看 FEINT</strong><span data-zh="音乐影像 · 34 秒" data-en="Music film · 34 sec">音乐影像 · 34 秒</span></span><span class="film-arrow" aria-hidden="true">↗</span></button>
 <a class="earth-entry" id="homeEarth" href="#projects"><span data-zh="穿过地球" data-en="Through Earth">穿过地球</span> ↗</a>
-<div class="surface-nav"><button type="button" id="lunarOpen" aria-haspopup="dialog" aria-controls="surfaceViewer"><img src="assets/listening-orbit/moon-icon.webp" width="24" height="24" alt=""><span data-zh="看月球" data-en="Moon">看月球</span></button><button type="button" id="surfaceOpen" aria-haspopup="dialog" aria-controls="surfaceViewer" data-zh="行星近观" data-en="Explore planet">行星近观</button></div>
+<div class="surface-nav"><button type="button" id="voyageOpen" aria-haspopup="dialog" aria-controls="voyagePanel" data-zh="流浪地球航程" data-en="Earth voyage · 中文">流浪地球航程</button><button type="button" id="lunarOpen" aria-haspopup="dialog" aria-controls="surfaceViewer"><img src="assets/listening-orbit/moon-icon.webp" width="24" height="24" alt=""><span data-zh="看月球" data-en="Moon">看月球</span></button><button type="button" id="surfaceOpen" aria-haspopup="dialog" aria-controls="surfaceViewer" data-zh="行星近观" data-en="Explore planet">行星近观</button></div>
 <button type="button" id="earthMoon" aria-label="查看月球 / Explore the Moon" aria-haspopup="dialog" aria-controls="surfaceViewer"><img src="assets/listening-orbit/moon-icon.webp" alt=""></button>
+<dialog id="voyagePanel" aria-label="流浪地球航程 / Earth voyage"><p role="status"></p><button type="button" class="voyage-close" autofocus>返回主页</button></dialog>
 <dialog id="surfaceViewer" aria-labelledby="surfaceTitle">
  <header class="atlas-head"><h2 id="surfaceTitle" data-zh="天体近观" data-en="Globe explorer">天体近观</h2><select id="atlasBody" aria-label="选择天体 / Select body"></select><button type="button" id="atlasClose" autofocus data-zh="返回" data-en="Back">返回</button></header>
  <div class="atlas-stage" tabindex="0" role="group" aria-label="可旋转天体 / Interactive globe" aria-describedby="atlasHint"><canvas aria-hidden="true"></canvas><span id="atlasStatus" role="status"></span></div>
@@ -1930,8 +1931,8 @@ hero.addEventListener('flight-update',invalidateScene);
 addEventListener('portfolio-language-change',invalidateScene);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)invalidateScene()});
 let glassProgress=null, glassBackdrop=null;
-const atlasDialog=document.getElementById('surfaceViewer');
-function render(ms){requestAnimationFrame(render);if(atlasDialog.open){last=0;return;}const noMotion=!!window.__noMotion||motionPreference.matches;const tour=hero.flightPose?.system;const beyondEarth=hero.flightPose?.planetOpacity===0&&!tour?.shots.length;const glassTarget=hero.mirrorShot?.p;
+const atlasDialog=document.getElementById('surfaceViewer'),voyageDialog=document.getElementById('voyagePanel');
+function render(ms){requestAnimationFrame(render);if(atlasDialog.open||voyageDialog.open){last=0;return;}const noMotion=!!window.__noMotion||motionPreference.matches;const tour=hero.flightPose?.system;const beyondEarth=hero.flightPose?.planetOpacity===0&&!tour?.shots.length;const glassTarget=hero.mirrorShot?.p;
  const glass=glassTarget>=.24&&glassTarget<.95&&!!hero.mirrorGPU;
  if(!glass){glassProgress=null;glassBackdrop=null;}
  const settling=glass&&glassProgress!==glassTarget;

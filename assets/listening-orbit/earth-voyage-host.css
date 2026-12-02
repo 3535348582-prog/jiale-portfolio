@@ -1,0 +1,31 @@
+#voyagePanel {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #070c13;
+  color: #edf3f8;
+}
+#voyagePanel iframe { display: block; width: 100%; height: 100%; border: 0; }
+#voyagePanel [hidden] { display: none !important; }
+#voyagePanel [role=status], #voyagePanel > .voyage-close { margin: 1rem; }
+body:has(#voyagePanel[open]) { overflow: hidden; }
+@media (max-width: 640px) {
+  .cosmic-hero .surface-nav {
+    top: 54px;
+    right: var(--home-edge);
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .cosmic-hero .surface-nav button { pointer-events: auto; }
+}
