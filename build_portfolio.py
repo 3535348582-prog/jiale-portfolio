@@ -192,9 +192,8 @@ voyage_hash = '3e659876d9330232ed188c4dd34f481b6c8bb0a3374b7614aa4a4293424d492d'
 if hashlib.sha256(voyage_bytes).hexdigest() != voyage_hash:
     raise ValueError('The interactive voyage source fragments did not pass the SHA-256 check')
 voyage_output = asset_dir / 'listening-orbit/earth-voyage.html'
-voyage_temporary = voyage_output.with_suffix('.html.tmp')
-voyage_temporary.write_bytes(voyage_bytes)
-voyage_temporary.replace(voyage_output)
+from voyage_optimize import build_voyage
+build_voyage(voyage_bytes, voyage_output, ROOT / 'assets/voyage-preview.json')
 shutil.copytree(ROOT/'assets/mirror',asset_dir/'mirror',dirs_exist_ok=True)
 weeknd_dir = asset_dir / 'weeknd'
 weeknd_dir.mkdir(exist_ok=True)

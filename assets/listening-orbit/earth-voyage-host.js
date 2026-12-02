@@ -59,10 +59,20 @@
     child.hidden = true;
     const failed = () => {
       if (frame !== child || !child.hidden) return;
+      clearTimeout(loadTimer);
       status.textContent = english() ? 'Voyage could not load. Return and try again.' : '航程加载失败，可返回主页再试。';
     };
+    const slow = () => {
+      if (frame !== child || !child.hidden) return;
+      status.textContent = english()
+        ? 'Loading the voyage. This may take longer on a slow connection.'
+        : '正在载入航程，网络较慢时可能需要稍候。';
+    };
+    loadTimer = setTimeout(slow, 8000);
+    child.addEventListener('error', failed);
     child.addEventListener('load', () => {
       if(frame !== child) return;
+      clearTimeout(loadTimer);
       if(frameURL.origin === location.origin){
         try {
           if(typeof child.contentWindow.voyageInspect === 'function'){
@@ -71,7 +81,7 @@
         } catch {}
         failed(); return;
       }
-      loadTimer=setTimeout(failed,30000);
+      loadTimer=setTimeout(slow,8000);
     });
     panel.showModal();
     panel.append(child);
