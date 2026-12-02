@@ -31,6 +31,10 @@
 
 以地球为例，放大海岸线后切换带云外观与无云地表，两层沿用同一位置和倍率。金星可从大气外观切到雷达图，两颗冰巨行星也提供外观与观测层。读图时尤其要留意数据覆盖和原始分辨率：月面坑缘的侧光来自测高数据，外行星主要呈现大气云带。每颗天体的影像来源、采样宽度、颜色处理和缺测区处理见[近观器影像说明](assets/listening-orbit/surfaces/SOURCES.md)。
 
+### 流浪地球航程
+
+在首页地球旁选择「流浪地球航程」，沿九个航段从太阳系出发，经过木星前往比邻星。可以选择 1× 或 1.5×、暂停、拖动时间轴、输入航行年份，并在木星交会时切换视角。S、J、L 发动机站阵固定在地球不同经度，画面中的三面总览会随航显示。具体年表、推进状态和模型假设见[航程说明](流浪地球航程说明.md)。
+
 ### FEINT、钢琴与视频
 
 「看 FEINT」进入唱片封面序列。《Solace》的封面先随玻璃碎片转到正面，中央减速让人看清，再从近处掠过，把视线交给下一片。尾章停在成片封面，可选「播放 FEINT 原片」或「全部项目」。原片为 2160 × 3840 的竖屏音乐影像，时长 34.03 秒。首页的钢琴是单独的可展开乐器，FEINT 通过视频播放原配乐。
@@ -63,6 +67,7 @@ python serve_range.py --port 8796 --bind 127.0.0.1
 | 首屏入口、章节和导航 | [主页面模板](template.html)、[首页交互](_home.js)、[首页样式](_home.css)。构建脚本把独立样式和脚本注入模板。 |
 | 项目文字、角色分工和证据 | [项目档案](case_studies.json)按项目 ID 组织；[图片索引](case_assets.json)把素材名映射到[项目素材目录](project-assets/)。教育、经历和旅行等内容也涉及[个人资料](personal_data.json)及模板内文案。 |
 | 行星、月面和高清近观 | [球面查看器](assets/listening-orbit/globe-explorer.js)、[高清细节加载](assets/listening-orbit/surface-detail.js)、[近观图集](assets/listening-orbit/surfaces/)和[基础行星纹理](planet-textures/)。 |
+| 流浪地球航程 | [航程说明](流浪地球航程说明.md)、[页面分片](assets/voyage-parts/)、[构建脚本](build_portfolio.py)和[首页接入脚本](assets/listening-orbit/earth-voyage-host.js)。构建脚本校验并重组航程页面。 |
 | FEINT 碎片、滚动节奏和尾章 | [镜片与封面顺序](assets/mirror/glass.js)、[章节时间轴](assets/mirror/chapter.js)、[章节样式](assets/mirror/chapter.css)和[尾章封面](assets/mirror/feint-film-cover.jpg)。 |
 | 视频、封面和章节定位 | [网页播放文件](media/)、[播放器](media_player_v2.js)和[构建脚本](build_portfolio.py)。更换分段视频时，一起核对时长、章节偏移和字幕提示；FEINT 沿用内部项目 ID `box`，已有链接用它定位成片。 |
 | 钢琴与手机布局 | [钢琴交互](_piano_compact.js)、[钢琴样式](_piano_compact.css)和[移动端样式](_mobile_readability.css)。 |

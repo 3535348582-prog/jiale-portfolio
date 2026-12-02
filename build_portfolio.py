@@ -188,7 +188,7 @@ voyage_fragments = [voyage_parts / f'earth-voyage.part-{i:02d}' for i in range(1
 if any(not part.is_file() for part in voyage_fragments):
     raise FileNotFoundError('The interactive voyage is missing a source fragment')
 voyage_bytes = b''.join(part.read_bytes() for part in voyage_fragments)
-voyage_hash = '1a756aa8a363d870b37c4d185a5a457026daaa8d47607aa2a18b4d58bdd820e5'
+voyage_hash = '3e659876d9330232ed188c4dd34f481b6c8bb0a3374b7614aa4a4293424d492d'
 if hashlib.sha256(voyage_bytes).hexdigest() != voyage_hash:
     raise ValueError('The interactive voyage source fragments did not pass the SHA-256 check')
 voyage_output = asset_dir / 'listening-orbit/earth-voyage.html'

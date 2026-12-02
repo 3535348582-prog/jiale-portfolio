@@ -41,7 +41,7 @@ details>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;alig
 .scene.engine-detail .story .copy{display:none}
 @media(pointer:coarse){#engine-views button{min-height:44px}}
 @media(max-width:700px) and (orientation:portrait){#engine-views{bottom:38px}}
-.story .film-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:#c2e1e5;font-size:12px;letter-spacing:.02em;text-decoration:underline;text-underline-offset:4px;pointer-events:auto}.story .film-link[hidden]{display:none}</style></head><body><main class="page opening">
+                                                                                                                                                                                                                                                         </style></head><body><main class="page opening">
 <header class="top"><div class="site-identity"><button class="return-site" hidden type="button" aria-label="返回主页">‹ 返回主页</button><div class="brand">流浪地球<span>航程</span></div></div><div class="top-actions">
 <details id="chapter-menu"><summary>航程目录</summary><div class="notes"><nav class="menu-list" aria-label="航程章节"></nav><form class="goto"><label for="goto-year">指定航行年</label><input id="goto-year" type="number" min="0" max="2500" step="any" value="2400" required><button>前往</button></form><input id="global-time" aria-label="从第 0 年到第 2500 年" type="range" min="0" max="2500" step=".1" style="width:100%;accent-color:#b8dad5"></div></details>
 <details id="model-info"><summary>模型与来源</summary><div class="notes">
@@ -60,7 +60,7 @@ details>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;alig
 <section id="voyage-entry" aria-labelledby="entry-title"><p class="entry-kicker">刘慈欣《流浪地球》· 交互航程</p><h1 id="entry-title" class="entry-title">两千五百年航程</h1><p class="entry-intro">海陆之间，发动机群照亮了夜空。跟随地球掠过木星，驶向比邻星。</p>
 <div class="entry-actions"><button type="button" class="enter" id="start-voyage" disabled>开始观看</button><label class="entry-rate-label">播放速度<select id="entry-rate" aria-label="开始观看的播放速度"><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div>
 <div class="entry-links"><span id="entry-length"></span><button type="button" id="pick-chapter">选一个航段</button></div></section>
-<div class="story"><p class="era">刹车时代</p><h1>行星刹车</h1><p class="copy" id="copy"></p><a class="film-link" href="https://github.com/3535348582-prog/jiale-portfolio/releases/tag/wandering-earth-4k144-20261202" target="_blank" rel="noopener noreferrer" title="打开影片页面">4K · 144 帧影片 ↗</a></div>
+<div class="story"><p class="era">刹车时代</p><h1>行星刹车</h1><p class="copy" id="copy"></p>                                                                                                                                                                                                                           </div>
 <div class="views" aria-label="木星交会视角"><button data-view="solar" aria-pressed="true">日心随行</button><button data-view="jupiter" aria-pressed="false">木星相对</button><button data-view="surface" aria-pressed="false">近地望木星</button></div>
 <div class="views" id="near-views" aria-label="比邻星视角" hidden><button data-near="wide" aria-pressed="true">星心全景</button><button data-near="close" aria-pressed="false">轨道近景</button></div>
 <div class="views" id="engine-views" role="group" aria-label="行星刹车视角" hidden><button type="button" data-engine-view="wide" aria-pressed="true">地球全景</button><button type="button" data-engine-view="close" aria-pressed="false">发动机近景</button></div>

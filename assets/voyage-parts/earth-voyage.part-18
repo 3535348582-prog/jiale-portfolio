@@ -323,8 +323,7 @@ for(const chapter of chapters){
 }
 function setChapter(ch){
   const [title,era]=texts[ch.id];
-  content('.story h1',title);content('.era',era);
-  $('.story .film-link').hidden=ch.id!=='brake';
+  content('.story h1',title);content('.era',era);                                                 
   $('.views').hidden=ch.id!=='flyby';
   $('#near-views').hidden=ch.id!=='arrival'&&ch.id!=='orbit';
   $('#engine-views').hidden=ch.id!=='brake';
