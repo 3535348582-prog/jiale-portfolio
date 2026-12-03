@@ -10,7 +10,11 @@
       if (!cache.has(name)) {
         const image = new Image();
         image.src = base + name + '.webp';
-        cache.set(name, {image, ready:image.decode().then(() => true, () => false)});
+        cache.set(name, {image, ready:image.decode().then(() => true, () => {
+          // A transient network error should not poison later entry attempts.
+          if (cache.get(name)?.image === image) cache.delete(name);
+          return false;
+        })});
       }
       return cache.get(name).ready;
     })).then(flags => flags.every(Boolean));
@@ -182,7 +186,7 @@
       document.addEventListener('keydown',onLoadingKey);
       skip.focus({preventScroll:true});
     }
-    if(movie)showLoading('正在准备站主入场动画…');
+    showLoading(movie?'正在准备站主入场动画…':'正在准备访客星座动画…');
     function onLoadingKey(event){if(event.key==='Escape'){event.preventDefault();dispose();}}
     function clearLoading(){
       if(!loading)return;
@@ -221,8 +225,9 @@
     }
     window.addEventListener('pagehide',dispose,{once:true});
     reduced.addEventListener('change',dispose);
-    // Guest artwork keeps its original deadline; first-time owner video may need longer.
-    const deadline=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),movie?20000:1200);});
+    // Both films need time to load on a cold cache. Keep the waiting state
+    // visible until the artwork is decoded, with an explicit way to skip.
+    const deadline=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),20000);});
     let failListener;
     const failed=movie?new Promise(resolve=>{
       failListener=()=>resolve(false);
