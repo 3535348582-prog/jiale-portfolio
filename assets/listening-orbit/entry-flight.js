@@ -166,7 +166,7 @@
     root.classList.add('entry-playing');
     document.body.append(stage);
     root.classList.add('entry-covered');
-    let closed=false, homePrimed=false, timer, stallTimer, uncoverTimer, animations=[];
+    let closed=false, homePrimed=false, timer, stallTimer, uncoverTimer, animations=[], zoomFrame;
     let loading, skip, priorFocus;
     function showLoading(message){
       // Keep loading and buffering accessible and escapable on a slow connection.
@@ -204,6 +204,7 @@
       if(closed) return;
       closed=true;
       clearTimeout(timer);clearTimeout(stallTimer);clearTimeout(uncoverTimer);
+      if(zoomFrame)cancelAnimationFrame(zoomFrame);
       clearLoading();
       if(movie){
         movie.removeEventListener('waiting',onMovieWaiting);
@@ -252,11 +253,21 @@
       animations=tracks.map(([el,frames])=>el.animate(frames,{duration,fill:'both'}));
       if(movie){
         movie.removeEventListener('error',failListener);
+        // Add a gentle final push on landscape screens only.  Using the
+        // decoded media timestamp keeps the push locked to the lion even
+        // when playback pauses or buffers; portrait keeps its original crop.
+        function updateLungeZoom(time){
+          if(!matchMedia('(orientation: landscape)').matches){movie.style.transform='';return;}
+          const duration=Number.isFinite(movie.duration)?movie.duration:2;
+          const progress=ease((time-(duration-.50))/.40);
+          movie.style.transform='scale('+(1+.2*progress)+')';
+        }
         // The home is already painting beneath the opaque movie. Finish
         // on the black tail's presentation clock, including on muted devices.
         if(movie.requestVideoFrameCallback){
           function afterFrame(now,frame){
             if(closed) return;
+            updateLungeZoom(frame.mediaTime);
             if(!homePrimed && frame.mediaTime>=movie.duration-1.1){
               homePrimed=true;
               root.classList.remove('entry-covered');
@@ -271,6 +282,10 @@
             else movie.requestVideoFrameCallback(afterFrame);
           }
           movie.requestVideoFrameCallback(afterFrame);
+        }else{
+          // currentTime does not advance during buffering or pause.
+          const update=()=>{if(closed)return;updateLungeZoom(movie.currentTime);zoomFrame=requestAnimationFrame(update);};
+          zoomFrame=requestAnimationFrame(update);
         }
         movie.addEventListener('waiting',onMovieWaiting);
         movie.addEventListener('playing',onMoviePlaying);

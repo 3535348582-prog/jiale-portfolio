@@ -380,7 +380,7 @@ body:has(#surfaceViewer[open]){overflow:hidden}
 @media(max-width:600px){.entry-star-name{font-size:20px}}
 .entry-lion-rig{inset:0;background:#000}
 .lion .entry-veil{background:#000}.lion .entry-flash,.lion .entry-peak{z-index:2}
-.entry-lion-rig>video{width:100%;height:100%;object-fit:contain;display:block}
+.entry-lion-rig>video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .entry-flash{--fx:94%;--fy:6%;left:var(--fx);top:var(--fy);right:auto;bottom:auto;width:210vmax;height:210vmax;margin:-105vmax;opacity:0;transform-origin:center;max-width:none;max-height:none}
 .lion .entry-flash{--fx:calc(50% - min(100vw / 1.6,100vh)*.21);--fy:calc(50% + min(100vw / 1.6,100vh)*.48)}
 .portrait-lion .entry-flash{--fx:calc(50% - min(100vw / .4623,100vh)*.19);--fy:calc(50% + min(100vw / .4623,100vh)*.48)}
