@@ -1,0 +1,11 @@
+The zodiac figures are adaptations of the Modern constellation illustrations by Johan Meuris for the Stellarium project. The illustrations and these tinted, background-separated derivatives are distributed under the Free Art License.
+Originals: https://github.com/Stellarium/stellarium/tree/daace2add6a1bf886e8ee1934f51e9c69f818d18/skycultures/modern/illustrations
+Source license notice: https://github.com/Stellarium/stellarium/blob/daace2add6a1bf886e8ee1934f51e9c69f818d18/skycultures/modern/description.md
+Free Art License: https://artlibre.org/licence/lal/en/
+zodiac.webp contains eleven figures in the original orientation, cropped, given transparency and a cool silver tint. lion.webp is the separately cropped Leo illustration in warm gold.
+sky.webp is a downscaled monochrome rendering of the existing portfolio asset corona-australis-wide.webp, with its original attribution retained in the project notices.
+
+Greek silhouette edition: greek-eleven.webp and greek-leo.webp are original, generated standalone drawings inspired by Greek profile painting and incised anatomical lines. All twelve figures use a transparent background. These two images are separate from the earlier Stellarium assets credited above.
+Spring pass: spring-stand adapts the Greek Leo drawing. spring-coil and the two leap layers use two new generated poses in the same style. The etched and silver-etch masks are derived from the corresponding artworks.
+
+Folio edition: the eleven folio strips re-register the Greek illustrations. Zodiac Song uses a Noto Serif SC subset. See zodiac-song-LICENSE.txt. The generated crouching lion under tools/artwork and the roar muzzle from the previous drawing are articulated in tools/build_coil_motion.py to create leo-coil.mp4.

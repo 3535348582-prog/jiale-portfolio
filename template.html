@@ -1094,7 +1094,7 @@ $('petControls').innerHTML=states.map((s,i)=>`<button ${i===0?'class="active"':'
 document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>{stateIndex=Number(b.dataset.state);frame=0;$('petState').textContent=states[stateIndex][0];document.querySelectorAll('[data-state]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});drawSprites()});
 function paint(canvas,row,column){if(!canvas||!spriteReady)return;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(sprite,column*192,row*208,192,208,0,0,canvas.width,canvas.height)}
 function drawSprites(){paint($('heroPet'),0,frame%6);paint($('petThumb'),3,frame%4);const s=states[stateIndex];const f=frame%s[2];paint($('petCanvas'),s[1]+(stateIndex===9?Math.floor(f/8):0),f%8)}
-function loop(t){if(t-last>125){if(!paused&&!document.hidden&&!window.__noMotion)frame++;drawSprites();last=t}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function loop(t){if(t-last>125&&!document.documentElement.classList.contains("entry-playing")){if(!paused&&!document.hidden&&!window.__noMotion)frame++;drawSprites();last=t}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function pauseLabel(){$('petPause').textContent=paused?'播放动画':'暂停动画';$('petPause').setAttribute('aria-pressed',String(paused))}pauseLabel();$('petPause').onclick=()=>{paused=!paused;pauseLabel()};
 const mainVideo=$('mainVideo');mainVideo.poster=PORTFOLIO.caseAssets[PORTFOLIO.videos[0].poster];let videoIndex=0,chapterIndex=0;const blobURLs={};
 $('videoList').innerHTML=PORTFOLIO.videos.map((v,i)=>`<button class="video-item ${i===0?'active':''}" data-video="${i}" aria-pressed="${i===0}"><div class="video-thumb"><img loading="lazy" src="${PORTFOLIO.caseAssets[v.poster]}" alt="${esc(v.title)}"><span>${v.duration}</span></div><div><strong>${v.title}</strong><small>${esc(v.label)}</small></div></button>`).join('');
@@ -1681,7 +1681,7 @@ const sceneAssets=new Map();
 function sceneImage(name){
  if(!sceneAssets.has(name)){
   const im=new Image();im.onload=invalidateScene;
-  im.src='assets/listening-orbit/'+name+'.webp';sceneAssets.set(name,im);
+  im.src='assets/listening-orbit/'+name+'.webp'+(name.startsWith('earth-plasma-dense')?'?v=thrust-1':'');sceneAssets.set(name,im);
  }
  return sceneAssets.get(name);
 }
@@ -1706,20 +1706,46 @@ const debris=createTourDebris(hero);
 // are scaled for the cover. Depth clips the far arc and controls eclipse light.
 const orbiters=[
  {type:'station',a:1.18,incl:.99,node:.46,start:2.92,size:.39},
- {type:'satellite',a:1.42,incl:.99,node:-.83,portraitNode:-1.39,start:.44,size:.28}
+ {type:'satellite',a:1.36,incl:.93,node:-.76,portraitNode:-1.40,start:.96,size:.62}
 ].map(craft=>{
  const el=document.createElement('span');el.className='earth-orbiter';
  el.setAttribute('aria-hidden','true');el.style.backgroundImage='url(assets/listening-orbit/'+craft.type+'-pass.webp)';
+ if(craft.type==='satellite'){
+  el.style.backgroundImage='url(assets/listening-orbit/survey-orbiter.webp)';
+  el.style.backgroundSize='contain';el.style.backgroundPosition='center';
+ }
  el.hidden=true;hero.append(el);return {...craft,el};
 });
+const vanguard=document.createElement('span');
+vanguard.className='earth-orbiter';vanguard.hidden=true;vanguard.setAttribute('aria-hidden','true');
+Object.assign(vanguard.style,{backgroundImage:'url(assets/listening-orbit/vanguard.webp)',backgroundSize:'contain',backgroundPosition:'center'});
+hero.append(vanguard);
+function flyVanguard(center,r,opacity,clock){
+ const t=(clock+2.2)%22, launch=4.8, dt=Math.max(0,t-launch);
+ const angle=1.22-.20*Math.min(t,launch);
+ // Leave along the orbit tangent and shrink with range on the outward leg.
+ const dx=-1.16*Math.cos(angle)-.20*1.16*Math.sin(angle)*dt-.016*dt*dt;
+ const dy=.46*Math.sin(angle)-.18-.20*.46*Math.cos(angle)*dt-.004*dt*dt;
+ const recede=1/(1+.115*dt+.028*dt*dt);
+ const side=Math.min(148,r*.72)*recede;
+ const fade=Math.min(1,t/.95,Math.max(0,(16-t)/2.4));
+ vanguard.hidden=opacity*fade<.025;
+ if(vanguard.hidden)return;
+ const x=center.x+r*dx-side/2,y=center.y+r*dy-side/2;
+ const bank=-.065+.15*Math.sin(angle)+.23*(1-recede);
+ vanguard.style.width=side+'px';vanguard.style.height=side+'px';
+ vanguard.style.opacity=opacity*fade*(.94-.17*(1-recede));
+ vanguard.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+bank+'rad)';
+}
 function placeOrbiters(center,r,alpha){
  const light=coverLight[2],clock=tourClock;
+ flyVanguard(center,r,alpha,clock);
  for(const o of orbiters){
   const node=tallPortrait()?(o.portraitNode??o.node):o.node;
   const phase=o.start+clock*.069/o.a**1.5;
   const x=o.a*Math.cos(phase),y=o.a*Math.sin(phase)*Math.cos(o.incl);
   const dx=x*Math.cos(node)-y*Math.sin(node),dy=x*Math.sin(node)+y*Math.cos(node);
-  const z=o.a*Math.sin(phase)*Math.sin(o.incl),side=Math.min(108,r*o.size*(1+.08*z));
+  const z=o.a*Math.sin(phase)*Math.sin(o.incl),side=Math.min(o.type==='satellite'?146:108,r*o.size*(1+.08*z));
   const distance=r*Math.hypot(dx,dy),behind=z<0;
   o.el.hidden=alpha<.03||(behind&&distance+side*.71<=r);
   if(o.el.hidden)continue;
@@ -1730,7 +1756,7 @@ function placeOrbiters(center,r,alpha){
   const roll=-.28+.20*Math.sin(phase);
   o.el.style.width=side+'px';o.el.style.height=side+'px';
   o.el.style.transform='translate3d('+(center.x+r*dx-side/2)+'px,'+(center.y+r*dy-side/2)+'px,0) rotate('+roll+'rad)';
-  o.el.style.backgroundPosition=(frame%8*100/7)+'% '+(Math.floor(frame/8)*100/3)+'%';
+  if(o.type!=='satellite')o.el.style.backgroundPosition=(frame%8*100/7)+'% '+(Math.floor(frame/8)*100/3)+'%';
   o.el.style.opacity=alpha*(.36+.64*illumination);
   if(behind&&distance-side*.71<r){
    const u=-dx*r,v=-dy*r,c=Math.cos(roll),s=Math.sin(roll);
@@ -1779,10 +1805,10 @@ function focusRadius(){
    return radius*zoom*(selected===5?.72: selected===6?.81:1);
  }
  const travel=hero.flightPose?.approach || 0;
- const radius=(tallPortrait()?Math.min(width*.322,height*.196):Math.min(width*.161,height*.286))*(1+travel*3.45);
+ const radius=(tallPortrait()?Math.min(width*.285,height*.18):Math.min(width*.161,height*.286))*(1+travel*3.45);
  return radius*zoom;
 }
-function project(p){let x=p.x-look.x,y=p.y-look.y,z=p.z-look.z;const c=Math.cos(yaw),s=Math.sin(yaw),rx=x*c-z*s,rz=x*s+z*c;const ry=y*Math.cos(pitch)-rz*Math.sin(pitch),depth=y*Math.sin(pitch)+rz*Math.cos(pitch);const base=mode==='focus'?(mobile?.91:1.46):(mobile?.125:Math.min(.33,width/3800));const perspective=3600/(3600+depth);const scale=base*zoom*perspective;return{x:width*(earthPortrait()?((tallPortrait()?.645:.716)+(hero.flightPose?.approach||0)*.59):(mode==='focus'?(tallPortrait()?.63:.705):(mobile?.52:.69)))+rx*scale+panX,y:height*(earthPortrait()?((tallPortrait()?.277:.425)+(hero.flightPose?.approach||0)*.31):(mode==='focus'?(tallPortrait()?.28:.435):(mobile?.548:.382)))-ry*scale+panY,scale,depth}}
+function project(p){let x=p.x-look.x,y=p.y-look.y,z=p.z-look.z;const c=Math.cos(yaw),s=Math.sin(yaw),rx=x*c-z*s,rz=x*s+z*c;const ry=y*Math.cos(pitch)-rz*Math.sin(pitch),depth=y*Math.sin(pitch)+rz*Math.cos(pitch);const base=mode==='focus'?(mobile?.91:1.46):(mobile?.125:Math.min(.33,width/3800));const perspective=3600/(3600+depth);const scale=base*zoom*perspective;return{x:width*(earthPortrait()?((tallPortrait()?.57:.716)+(hero.flightPose?.approach||0)*.59):(mode==='focus'?(tallPortrait()?.63:.705):(mobile?.52:.69)))+rx*scale+panX,y:height*(earthPortrait()?((tallPortrait()?.277:.425)+(hero.flightPose?.approach||0)*.31):(mode==='focus'?(tallPortrait()?.28:.435):(mobile?.548:.382)))-ry*scale+panY,scale,depth}}
 function drawBackground(){ctx.fillStyle='#020713';ctx.fillRect(0,0,width,height);const nebula=ctx.createRadialGradient(width*.72,height*.45,5,width*.72,height*.45,width*.63);nebula.addColorStop(0,'#0b1924');nebula.addColorStop(.43,'#08101a');nebula.addColorStop(1,'#040810');ctx.fillStyle=nebula;ctx.fillRect(0,0,width,height);const skyActive=mode==='focus'||hero.flightPose?.system;
 const plate=skyActive?sceneImage(width<height*.9?'corona-australis-tall':'corona-australis-wide'):null;
 if(skyActive && (plate.naturalWidth||orbitSky.naturalWidth)){
@@ -1855,8 +1881,35 @@ function sun(p){
  }
  return r;
 }
+// The emitting rear hemisphere shares the globe's projected position, radius
+// and scene clock. The additive atlas contains only light from the exhaust.
+function drawEarthPlume(p,r,clock,alpha,narrow){
+ if(alpha<=.02||r<=0)return;
+ const atlas=sceneImage(narrow?'earth-plasma-dense-small':'earth-plasma-dense');
+ if(!atlas.naturalWidth)return;
+ const radius=200, width=520, height=520;
+ const time=(clock*20)%48,frame=Math.floor(time),mix=time-frame;
+ const cellW=atlas.naturalWidth/8,cellH=atlas.naturalHeight/6;
+ ctx.save();ctx.translate(p.x,p.y);ctx.scale(r/radius,r/radius);
+ ctx.rotate(narrow?-.84:-.065);
+ ctx.beginPath();ctx.rect(-1,-height/2-1,width+2,height+2);
+ ctx.moveTo(radius-.35,0);ctx.arc(0,0,radius-.35,0,2*Math.PI);ctx.clip('evenodd');
+ ctx.globalCompositeOperation='lighter';
+ function sample(index,weight){
+  ctx.globalAlpha=alpha*weight;
+  // Exclude the black gutter. A second, softly faded margin lives inside the cell.
+  const gutter=narrow?4:8;
+  ctx.drawImage(atlas,index%8*cellW+gutter,Math.floor(index/8)*cellH+gutter,
+    cellW-2*gutter,cellH-2*gutter,0,-height/2,width,height);
+ }
+ sample(frame,1-mix);
+ if(mix>.001)sample((frame+1)%48,mix);
+ ctx.restore();
+}
+
 function body(i,p){const planet=planetData[i];const active=selected===i;const r=mode==='focus'&&active?focusRadius():Math.max(2.6,planet.size*p.scale);const margin=i===5?2.65:1.15;if(p.x+r*margin<0||p.x-r*margin>width||p.y+r*margin<0||p.y-r*margin>height)return;
  if(i===2&&earthPortrait()&&!hero.hasAttribute('data-map-active')){
+   drawEarthPlume(p,r,tourClock,hero.flightPose?.planetOpacity??1,tallPortrait());
    placeOrbiters(p,r,hero.flightPose?.planetOpacity??1);
  }
  const sunP=project({x:0,y:0,z:0});const dx=(sunP.x-p.x),dy=(p.y-sunP.y);const len=Math.max(1,Math.hypot(dx,dy));const light=earthPortrait()&&i===2?coverLight[2]:[dx/len*.72,dy/len*.72,.74];
@@ -1932,7 +1985,7 @@ addEventListener('portfolio-language-change',invalidateScene);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)invalidateScene()});
 let glassProgress=null, glassBackdrop=null;
 const atlasDialog=document.getElementById('surfaceViewer'),voyageDialog=document.getElementById('voyagePanel');
-function render(ms){requestAnimationFrame(render);if(atlasDialog.open||voyageDialog.open){last=0;return;}const noMotion=!!window.__noMotion||motionPreference.matches;const tour=hero.flightPose?.system;const beyondEarth=hero.flightPose?.planetOpacity===0&&!tour?.shots.length;const glassTarget=hero.mirrorShot?.p;
+function render(ms){requestAnimationFrame(render);const rootClasses=document.documentElement.classList;if(atlasDialog.open||voyageDialog.open||(rootClasses.contains("entry-playing")&&!rootClasses.contains("entry-prime-earth"))){last=0;return;}if(rootClasses.contains("entry-prime-earth")){rootClasses.remove("entry-prime-earth");sceneDirty=true;}const noMotion=!!window.__noMotion||motionPreference.matches;const tour=hero.flightPose?.system;const beyondEarth=hero.flightPose?.planetOpacity===0&&!tour?.shots.length;const glassTarget=hero.mirrorShot?.p;
  const glass=glassTarget>=.24&&glassTarget<.95&&!!hero.mirrorGPU;
  if(!glass){glassProgress=null;glassBackdrop=null;}
  const settling=glass&&glassProgress!==glassTarget;
@@ -3387,7 +3440,7 @@ window.portfolioSolar={select,coverBody,snap(i){selected=i;setMode('focus');upda
 
   function loop(ms) {
     requestAnimationFrame(loop);
-    if (!rail || rail.classList.contains('collapsed') || document.hidden || document.documentElement.classList.contains('pov-travelling')) return;
+    if (document.documentElement.classList.contains("entry-playing") || !rail || rail.classList.contains('collapsed') || document.hidden || document.documentElement.classList.contains('pov-travelling')) return;
     /* 手部动画逐帧更新 */
     const dt = Math.min(.05, (ms - last) / 1000) || .016; last = ms;
     const a = window.portfolioMusic && window.portfolioMusic.audio; const playing = a && !a.paused;
@@ -3998,7 +4051,7 @@ html.no-motion *{animation:none!important;transition:none!important;scroll-behav
    ctx.restore();
   }
  }
- function frame(now){requestAnimationFrame(frame);var dt=Math.min((now-last)/1000,.05);last=now;if(document.hidden)return;if(document.documentElement.classList.contains('pov-travelling')||document.querySelector('.cosmic-hero[data-mirror-phase][data-scene-visible="true"]'))return;var no=!!window.__noMotion;if(no){if(!frozen){draw(true,0);frozen=true}return}frozen=false;t+=dt;tx+=(px-tx)*.04;ty+=(py-ty)*.04;draw(false,dt)}
+ function frame(now){requestAnimationFrame(frame);var dt=Math.min((now-last)/1000,.05);last=now;if(document.hidden||document.documentElement.classList.contains("entry-playing"))return;if(document.documentElement.classList.contains('pov-travelling')||document.querySelector('.cosmic-hero[data-mirror-phase][data-scene-visible="true"]'))return;var no=!!window.__noMotion;if(no){if(!frozen){draw(true,0);frozen=true}return}frozen=false;t+=dt;tx+=(px-tx)*.04;ty+=(py-ty)*.04;draw(false,dt)}
  addEventListener('resize',resize);
  addEventListener('scroll',function(){scrollY=window.scrollY||0},{passive:true});
  addEventListener('pointermove',function(e){if(!W||!H)return;px=(e.clientX/W-.5);py=(e.clientY/H-.5)},{passive:true});
@@ -4606,5 +4659,6 @@ html.no-motion *{animation:none!important;transition:none!important;scroll-behav
   updateIdentityUI();
   window.portfolioDeck = { open: () => deck.showModal(), draw: drawCard };
 })();
-</script><!--/__DECK_FEATURE_SCRIPT__--></body>
+</script><!--/__DECK_FEATURE_SCRIPT__--><script src="assets/listening-orbit/entry-flight.js?v=gaze-strike-8"></script>
+</body>
 </html>

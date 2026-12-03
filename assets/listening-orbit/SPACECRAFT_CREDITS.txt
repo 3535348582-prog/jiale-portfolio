@@ -5,3 +5,4 @@ Satellite: Aqua (C), NASA / Christopher R. Meaney.
 https://science.nasa.gov/3d-resources/aqua-c/
 The spacecraft in the background uses the existing FEINT ship geometry.
 The three models were lit and rendered to transparent view atlases for use at poster scale.
+The cover survey satellite and outward-bound scout are original fictional spacecraft illustrations. Their Chinese flag markings are part of the artwork. The NASA Aqua atlas is retained as a prior asset.

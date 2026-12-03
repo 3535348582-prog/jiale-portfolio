@@ -6,7 +6,7 @@
   const english = () => document.documentElement.lang.startsWith('en');
   // Chrome can omit the synthesized click immediately after a canvas drag,
   // a fling, or a viewport resize. Activate a completed tap on these controls.
-  for (const group of [tools,...document.querySelectorAll('.mirror-actions,.surface-nav,.atlas-controls,.atlas-head,.lunar-head,.lunar-foot')].filter(Boolean)) {
+  for (const group of [tools,...document.querySelectorAll('.mirror-actions,.surface-nav,#voyagePanel,.atlas-controls,.atlas-head,.lunar-head,.lunar-foot')].filter(Boolean)) {
     let tap=null;
     group.addEventListener('touchstart',event=>{
       const control=event.target.closest('button,a,summary'), point=event.changedTouches[0];

@@ -104,7 +104,7 @@
     session=candidate;const result=await request('/session',{authenticated:true});if(result.visitor?.knownOwner){storeIdentity(ownerStorageKey,{token:candidate.token,visitor:result.visitor});session=null;ownerVerified=false;const created=await request('/session',{method:'POST',data:{nickname:t('defaultName'),star:selectedStar(),website:''}});session={token:created.token,visitor:created.visitor};acceptVisitor(created.visitor);}else if(result.visitor)acceptVisitor(result.visitor);else {session=null;updateIdentityUI();}
   }
   async function enterGuest(){
-    if(!gate)return;gateVersion++;if(entryMode==='owner'&&session)storeIdentity(ownerStorageKey,session);clearOwnerGrant();$('entryOwnerKey').value='';entryMode='guest';nickname.value='';const candidate=readIdentity(guestStorageKey)||legacyIdentity;session=null;updateIdentityUI();closeEntryGate();
+    if(!gate)return;gateVersion++;if(entryMode==='owner'&&session)storeIdentity(ownerStorageKey,session);clearOwnerGrant();$('entryOwnerKey').value='';entryMode='guest';nickname.value='';const candidate=readIdentity(guestStorageKey)||legacyIdentity;session=null;updateIdentityUI();closeEntryGate();document.dispatchEvent(new CustomEvent('portfolio-entered',{detail:'guest'}));
     restoreTask=(async()=>{if(!candidate)return;try{await activateGuestIdentity(candidate);}catch{session=null;ownerVerified=false;updateIdentityUI();}})().finally(()=>{restoreTask=null;});
     await restoreTask;load().catch(()=>{});
   }
@@ -128,7 +128,7 @@
   async function verifyOwnerCode(event){
     event?.preventDefault();if(!gate||verifyingCode||requestingCode)return;const code=$('entryCode').value.trim();if(!/^\d{6}$/.test(code)){setEntryMessage('entryFormat','error');$('entryCode').focus({preventScroll:true});return;}if(!codeChallenge||Date.now()>=codeExpiresAt){setEntryMessage('entryExpired','error');entryTick();return;}
     const version=gateVersion;verifyingCode=true;setEntryMessage('entryChecking');entryTick();
-    try{const result=await request('/owner/verify-code',{method:'POST',authenticated:true,data:{challengeId:codeChallenge,code}});if(version!==gateVersion)return;const expires=asTime(result.expiresAt);if(typeof result.grantToken!=='string'||!result.grantToken||expires<=Date.now()||result.visitor?.isOwner!==true)throw new Error('Invalid verification response');ownerGrant=result.grantToken;grantExpiresAt=expires;entryMode='owner';acceptVisitor(result.visitor);codeChallenge='';codeExpiresAt=0;$('entryCode').value='';$('entryOwnerKey').value='';setEntryMessage('');closeEntryGate();load().catch(()=>{});}
+    try{const result=await request('/owner/verify-code',{method:'POST',authenticated:true,data:{challengeId:codeChallenge,code}});if(version!==gateVersion)return;const expires=asTime(result.expiresAt);if(typeof result.grantToken!=='string'||!result.grantToken||expires<=Date.now()||result.visitor?.isOwner!==true)throw new Error('Invalid verification response');ownerGrant=result.grantToken;grantExpiresAt=expires;entryMode='owner';acceptVisitor(result.visitor);codeChallenge='';codeExpiresAt=0;$('entryCode').value='';$('entryOwnerKey').value='';setEntryMessage('');closeEntryGate();document.dispatchEvent(new CustomEvent('portfolio-entered',{detail:'owner'}));load().catch(()=>{});}
     catch(error){if(version!==gateVersion)return;if(error.retryAfter)resendAt=Date.now()+error.retryAfter*1000;setEntryMessage(entryError(error,true),'error');}
     finally{verifyingCode=false;entryTick();}
   }

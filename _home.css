@@ -359,3 +359,31 @@ body:has(#surfaceViewer[open]){overflow:hidden}
 .atlas-stage>.atlas-orbit-back{z-index:0;pointer-events:none}
 .atlas-stage>.near-asteroids{z-index:2;pointer-events:none}
 .atlas-stage #atlasStatus{z-index:3}
+/* Entry artwork is prepainted. Only position, scale and opacity animate. */
+.entry-flight{position:fixed;inset:0;z-index:2147483646;overflow:hidden;pointer-events:none;contain:strict}
+.entry-flight>*{position:absolute;pointer-events:none}
+.entry-veil,.entry-flash,.entry-shaft{inset:0}
+.entry-veil{background:radial-gradient(ellipse at 50% 50%,#242529,#141518 54%,#08090b)}
+.lion .entry-veil{background:radial-gradient(ellipse at 57% 48%,#392c21,#1b1614 54%,#0c0b0c)}
+@font-face{font-family:"Zodiac Song";src:url("assets/listening-orbit/entry-art/zodiac-song.woff") format("woff");font-style:normal;font-weight:540;font-display:swap}
+.entry-flight.silver{--folio-side:min(53vmin,540px);--folio-gap:18px}
+.entry-art-plane{inset:0;clip-path:inset(0 0 max(0px,calc(53% - var(--folio-side)*.426 - var(--folio-gap) + 6px)) 0)}
+.entry-name-band{top:calc(47% + var(--folio-side)*.426 + var(--folio-gap));left:0;right:0;height:34px;z-index:1}
+.entry-figure{position:absolute;top:47%;left:50%;width:var(--folio-side);height:var(--folio-side);margin:calc(var(--folio-side)*-.5);opacity:0}
+@media(max-width:600px){.entry-flight.silver{--folio-side:min(71vw,57vh);--folio-gap:14px}}
+.entry-covered body>main,.entry-covered body>header,.entry-covered body>footer,.entry-covered #cosmic-bg{visibility:hidden}
+.entry-figure>*{position:absolute;inset:0;background-image:var(--strip);background-size:300% 100%;background-repeat:no-repeat}
+.entry-ink{background-position:left}
+.entry-lit-near,.entry-trail{background-position:center;opacity:0}
+.entry-lit-far{background-position:right;opacity:0}
+.entry-star-name{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;text-align:center;font:540 24px/1.2 "Zodiac Song","Songti SC",SimSun,serif;letter-spacing:.065em;text-indent:.065em;color:#e7edf4;opacity:0}
+@media(max-width:600px){.entry-star-name{font-size:20px}}
+.entry-lion-rig{inset:0;background:#000}
+.lion .entry-veil{background:#000}.lion .entry-flash,.lion .entry-peak{z-index:2}
+.entry-lion-rig>video{width:100%;height:100%;object-fit:contain;display:block}
+.entry-flash{--fx:94%;--fy:6%;left:var(--fx);top:var(--fy);right:auto;bottom:auto;width:210vmax;height:210vmax;margin:-105vmax;opacity:0;transform-origin:center;max-width:none;max-height:none}
+.lion .entry-flash{--fx:calc(50% - min(100vw / 1.6,100vh)*.21);--fy:calc(50% + min(100vw / 1.6,100vh)*.48)}
+.portrait-lion .entry-flash{--fx:calc(50% - min(100vw / .4623,100vh)*.19);--fy:calc(50% + min(100vw / .4623,100vh)*.48)}
+.entry-peak{inset:0;opacity:0;background:#f5faff}
+.lion .entry-peak{background:#fffae4}
+html:has(.entry-flight.lion){scrollbar-color:#211a12 #030406}

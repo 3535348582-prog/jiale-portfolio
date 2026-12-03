@@ -27,3 +27,5 @@
 太阳与行星系列使用上列 Solar System Scope 纹理重新投影与印刷调色。首屏飞船由 FEINT 4K 工程的 ShipGeometry 模型与表面材质渲染。结尾静帧来自作品第 21 秒。
 
 坠镜章节本地包含 GSAP 3.13.0 和 ScrollTrigger，版权归 GreenSock 所有，见 [GSAP Standard License](https://gsap.com/standard-license/)。专辑图来源见 assets/listening-orbit/artwork.json。尾帧从本站 FEINT 原片实际解码。
+
+入场星座插画基于 Stellarium 的 Modern 星座画，作者 Johan Meuris，衍生图像沿用 Free Art License。[原图、署名和处理说明](assets/listening-orbit/entry-art/CREDITS.txt)。
