@@ -47,9 +47,9 @@ for video in videos:
 
 projects = [
  {'id':'pga', 'category':'hardware', 'number':'01', 'kind':'本科毕业设计', 'title':'可编程增益放大器集成电路', 'subtitle':'以器件与电路原理为起点，理解偏置、放大和增益控制。', 'period':'2025.10 — 2026.06', 'status':'设计与仿真实践', 'tags':['110 nm CMOS','电路分析','初步仿真接触'], 'visual':'circuit',
-  'background':'本科毕业设计围绕可编程增益放大器展开，在 110 nm CMOS 工艺背景下学习电路设计、仿真与版图检查。',
+  'background':'老师提供电路架构，我在指导下用 Cadence Virtuoso 绘制原理图、调整参数、运行仿真并参与版图设计。',
   'work':['分析偏置、放大及增益控制相关电路，整理原理图和模块连接。','在本科项目中初步接触 Cadence Virtuoso，进行 DC、AC 和瞬态仿真。','接触物理版图和 DRC/LVS 检查，整理设计、仿真及说明材料。'],
-  'result':'形成了本科毕业设计中的电路、仿真、版图及说明材料；当前页面展示项目概述。',
+  'result':'最高档瞬态仿真中，10 kHz 信号的输入峰值为 10 mV，输出峰值约为 149 mV，电压增益约为 14.9 倍。',
   'boundary':'以设计、仿真和基础版图检查为范围；未主张完成流片或芯片实测。软件工具定位为本科项目中的初步接触。'},
  {'id':'layout','category':'hardware','number':'02','kind':'模拟集成电路课程实践','title':'两级运放与电流基准版图','subtitle':'从电路连接走向物理布局，学习规则与连通性检查。','period':'本科阶段','status':'课程实践','tags':['模拟电路','版图基础','DRC / LVS'],'visual':'layout',
   'background':'围绕两级运算放大器和电流基准电路的本科版图课程练习。',

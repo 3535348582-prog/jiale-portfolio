@@ -222,15 +222,15 @@
     "title": "8档可编程增益放大器设计",
     "period": "本科毕业设计 · 2026",
     "status": "设计与仿真材料已形成",
-    "subtitle": "围绕模拟前端的输入适配需求，把增益控制落到电路、仿真与版图。",
+    "subtitle": "通过切换反馈电阻调节放大倍数，在仿真中比较八档增益。",
     "background": "固定增益放大器难以适配不同幅度的输入信号。本科毕设采用开关电阻反馈网络，通过数字控制切换电阻通路，调节模拟信号增益。",
-    "role": "在本科毕设中完成电路原理分析、仿真整理与版图实现，并解释增益控制结果。",
+    "role": "老师提供了电路架构。我在指导下绘制原理图、调整参数、运行仿真，并参与版图设计。",
     "work": [
       "围绕运算放大器、开关电阻网络和CMOS开关，整理8档增益调节结构。",
       "进行DC、AC和瞬态分析，对照各档位增益、频率响应及输入输出波形。",
-      "完成版图布局布线，检查LVS连通性与DRC规则结果，整理论文和答辩材料。"
+      "参与版图布局布线，查看 LVS 和 DRC 检查结果，整理毕业论文和答辩材料。"
     ],
-    "collaboration": "在本科毕业设计指导下完成，工具包括Cadence Virtuoso与Spectre。",
+    "collaboration": "我用 Cadence Virtuoso 绘制原理图和版图，用 Spectre 仿真。",
     "metrics": [
       {
         "value": "8",
@@ -251,7 +251,7 @@
     "result": "形成原理图、3类仿真和实际版图；8档AC仿真增益约为0至23.47dB，LVS比较结果为CORRECT。",
     "outcomes": [
       "8档AC仿真覆盖约−0.01085至23.469dB；最高档线性增益约14.909倍。",
-      "保留DC、AC和瞬态分析材料，以及实际布局布线图。",
+      "最高档瞬态仿真中，10 kHz 输入信号的峰值为 10 mV，输出峰值约为 149 mV，对应约 14.9 倍电压增益。",
       "LVS比较显示连通性一致；DRC金属密度与填充问题仍待完善。"
     ],
     "gainTable": [
@@ -297,7 +297,7 @@
       ]
     ],
     "value": "体现理解技术指标、整理验证结果并将复杂电路方案讲清楚的能力。",
-    "boundary": "数值均为仿真结果；尚有DRC密度填充问题，未作为流片或芯片实测成果。",
+    "boundary": "以上结果来自仿真和版图检查。金属密度和填充规则仍有待处理，芯片未流片，也没有实测数据。",
     "cover": "pga-layout",
     "coverFit": "contain",
     "imageLabel": "本人毕设实际版图",
@@ -322,15 +322,15 @@
       "kind": "Undergraduate Thesis · Semiconductors & Circuits",
       "period": "Undergraduate thesis · 2026",
       "status": "Design and simulation materials completed",
-      "subtitle": "Translated an analogue front-end gain-control requirement into a circuit, simulations and layout.",
+      "subtitle": "I compared eight gain settings in simulation by switching the feedback resistors.",
       "background": "A fixed-gain amplifier is less adaptable to inputs with different amplitudes. The undergraduate project used a digitally controlled switched-resistor feedback network to adjust analogue signal gain.",
-      "role": "Analysed the circuit, organised simulation results, produced the layout and explained the gain-control results as part of my undergraduate thesis.",
+      "role": "My supervisor provided the circuit architecture. With guidance, I drew the schematic, adjusted parameters, ran simulations and worked on the layout.",
       "work": [
-        "Developed the eight-step gain-control structure around an operational amplifier, switched-resistor network and CMOS switches.",
+        "I traced how the CMOS switches select feedback resistors to set eight gain levels.",
         "Performed DC, AC and transient analyses, reviewing gain levels, frequency responses and input/output waveforms.",
-        "Produced the physical layout, examined LVS connectivity and DRC results, and prepared thesis and presentation materials."
+        "I helped with the layout, reviewed the LVS and DRC results and prepared my thesis and presentation."
       ],
-      "collaboration": "Completed under undergraduate thesis supervision using Cadence Virtuoso and Spectre.",
+      "collaboration": "I used Cadence Virtuoso for the schematic and layout and Spectre for simulation.",
       "metrics": [
         {
           "unit": "steps",
@@ -348,11 +348,11 @@
       "result": "Produced a schematic, three types of simulation and a physical layout. Simulated AC gain ranges from approximately 0 to 23.47 dB across eight settings; the LVS comparison reports CORRECT.",
       "outcomes": [
         "Eight simulated AC settings range from approximately −0.01085 to 23.469 dB; the maximum linear gain is approximately 14.909×.",
-        "Retained DC, AC and transient analysis materials and the physical layout.",
+        "In the 10 kHz transient simulation at the highest setting, a 10 mV input peak produced an output peak of about 149 mV, a voltage gain of 14.9×.",
         "LVS comparison reports matching connectivity; DRC metal-density and fill issues still require work."
       ],
       "value": "Demonstrates interpreting technical metrics, documenting verification and explaining a circuit design clearly.",
-      "boundary": "All figures are simulated. DRC density and fill issues remain; this is not a fabricated chip or a measured silicon result.",
+      "boundary": "These results come from simulations and layout checks. Metal density and fill issues remained open. The chip was never fabricated or measured.",
       "dataNote": "The eight settings, process node and AC values come from the thesis presentation; 23.47 dB is rounded from 23.469 dB.",
       "imageLabel": "Actual thesis layout",
       "imageAlt": "Actual layout from my undergraduate PGA design",
