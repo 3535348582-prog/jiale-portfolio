@@ -134,8 +134,6 @@
   }
 
   function enter(role) {
-    // Visitors following a section link already know where they want to go.
-    if (location.hash && document.getElementById(location.hash.slice(1))?.matches('section,main,footer')) return;
     if (reduced.matches || document.querySelector('#motionToggle')?.getAttribute('aria-pressed')==='true' ||
         document.querySelector('.entry-flight')) return;
     const gold=role==='owner', duration=4400;
@@ -224,13 +222,8 @@
           if(!document.querySelector('.entry-flight')) root.classList.remove('entry-playing');
         }));
       }else root.classList.remove('entry-playing');
-      window.removeEventListener('wheel',onScrollIntent,true);
       window.removeEventListener('pagehide',dispose);reduced.removeEventListener('change',dispose);
     }
-    function onScrollIntent(e){
-      if(e.deltaY && !e.ctrlKey && !e.metaKey && !e.shiftKey && Math.abs(e.deltaY)>=Math.abs(e.deltaX)) dispose();
-    }
-    window.addEventListener('wheel',onScrollIntent,{passive:true,capture:true});
     window.addEventListener('pagehide',dispose,{once:true});
     reduced.addEventListener('change',dispose);
     // Both films need time to load on a cold cache. Keep the waiting state
