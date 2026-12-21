@@ -12,11 +12,12 @@ def data(path, mime):
     assert p.is_file(), p
     return 'data:' + mime + ';base64,' + base64.b64encode(p.read_bytes()).decode('ascii')
 
+poster_data = data(POSTER, 'image/jpeg')
 assets = {
     'sprite': data(MEDIA / 'tuan-tuan.png', 'image/png'),
-    'poster': data(POSTER, 'image/jpeg'),
-    'preview': data(POSTER, 'image/jpeg'),
-    'portal': data(POSTER, 'image/jpeg'),
+    'poster': poster_data,
+    'preview': poster_data,
+    'portal': poster_data,
     'music': 'assets/cornfield-chase.mp3',
     'musicPoster': data(ROOT/'project-assets/interstellar-cover.jpg','image/jpeg'),
     'xiaowangye': data(ROOT/'project-assets'/'xiaowangye.png','image/png'),
@@ -205,8 +206,6 @@ for key,name in texture_files.items():
 asset_sources = {
     'sprite': ('tuan-tuan.png',MEDIA / 'tuan-tuan.png'),
     'poster': ('box-opening.jpg',POSTER),
-    'preview': ('box-preview.jpg',POSTER),
-    'portal': ('box-portal.jpg',POSTER),
     'music': ('cornfield-chase.mp3',MEDIA/'cornfield-chase.mp3'),
     'musicPoster': ('interstellar-cover.jpg',ROOT/'project-assets/interstellar-cover.jpg'),
     'xiaowangye': ('xiaowangye.png', ROOT/'project-assets'/'xiaowangye.png'),
@@ -214,6 +213,9 @@ asset_sources = {
 for key,(name,source) in asset_sources.items():
     shutil.copyfile(source,asset_dir/name)
     hosted['assets'][key] = 'assets/' + name
+# Keep the existing player keys and load the FEINT cover just once.
+for key in ('preview', 'portal'):
+    hosted['assets'][key] = hosted['assets']['poster']
 for i,source in enumerate(video_files):
     name = video_names[i]
     shutil.copyfile(source,asset_dir/name)
@@ -223,14 +225,17 @@ for i,source in enumerate(heritage_files):
     shutil.copyfile(source,asset_dir/heritage_names[i])
     hosted['videos'][culture_index]['chapters'][i]['data']='assets/'+heritage_names[i]
 hosted['videos'][culture_index]['data']=hosted['videos'][culture_index]['chapters'][0]['data']
-for old in ['heritage-part-1.mp4','heritage-part-2.mp4','heritage-part-3.mp4','box-showreel-english-ending.mp4','historical-drama-video.mp4']:
+for old in ['box-preview.jpg','box-portal.jpg','heritage-part-1.mp4','heritage-part-2.mp4','heritage-part-3.mp4','box-showreel-english-ending.mp4','historical-drama-video.mp4']:
     stale=asset_dir/old
     if stale.exists():stale.unlink()
 case_dir=asset_dir/'cases';case_dir.mkdir(exist_ok=True)
-expected_cases={x['file'] for x in case_sources.values()}
+expected_cases={x['file'] for x in case_sources.values() if x['file'] != POSTER.name}
 for old in case_dir.iterdir():
     if old.is_file() and old.name not in expected_cases:old.unlink()
 for key,info in case_sources.items():
+    if info['file'] == POSTER.name:
+        hosted['caseAssets'][key] = hosted['assets']['poster']
+        continue
     shutil.copyfile(ROOT/'project-assets'/info['file'],case_dir/info['file'])
     hosted['caseAssets'][key]='assets/cases/'+info['file']
 # Keep hosted HTML byte-identical across Windows and Linux builds.
