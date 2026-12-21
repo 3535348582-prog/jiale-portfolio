@@ -104,7 +104,23 @@ projects.sort(key=lambda p: order.index(p['id']))
 for i,project in enumerate(projects,1): project['number']=f'{i:02d}'
 case_sources=json.loads((ROOT/'case_assets.json').read_text(encoding='utf-8'))
 case_assets={key:data(ROOT/'project-assets'/info['file'],info['mime']) for key,info in case_sources.items()}
+def configure_lion_video(html, art_dir):
+    """Match the live site on clean checkouts, while allowing offline builds."""
+    names = ('leo-launch.mp4', 'leo-launch-60.mp4',
+             'leo-launch-portrait.mp4', 'leo-launch-portrait-60.mp4')
+    if all((art_dir / name).is_file() for name in names):
+        return html
+    base = 'https://jiale-earth-voyage.surge.sh/assets/listening-orbit/entry-art/'
+    def use_hosted_video(match):
+        tag = match.group(0)
+        if 'data-lion-video-base' in tag:
+            return tag
+        return tag.replace('<script ', f'<script data-lion-video-base="{base}" ', 1)
+    return re.sub(r'<script [^>]*\bsrc="assets/listening-orbit/entry-flight\.js(?:\?[^"]*)?"[^>]*>',
+                  use_hosted_video, html, count=1)
+
 template = (ROOT / 'template.html').read_text(encoding='utf-8')
+template = configure_lion_video(template, ROOT / 'assets/listening-orbit/entry-art')
 # Task 1: mount the existing compact-piano modules after all original scripts.
 for marker, source, tag, closing in (
     ('PIANO_COMPACT_STYLE', '_piano_compact.css', 'style', '</head>'),
