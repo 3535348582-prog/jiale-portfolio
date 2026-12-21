@@ -309,10 +309,8 @@
     hero.dispatchEvent(new Event('flight-update'));
   }
   function schedule(){if(!frame&&visible)frame=requestAnimationFrame(draw);}
-  // Only limit high velocity within the sleeve sequence. Regular wheel ticks
-  // and finger movement still scroll the document and preserve its direction.
+  // Leave wheel scrolling native, including fast trackpad gestures.
   const bypass = 'button,a,input,video,summary,.star-tools';
-  let wheelAt = -Infinity, wheelDirection = 0, credit = 0;
   let swipeStart = null, coast = null;
   function flightBounds() {
     if (mapBookmark || !track.classList.contains('flight-enabled')) return null;
@@ -320,25 +318,7 @@
     const start = scrollY + track.getBoundingClientRect().top - (parseFloat(getComputedStyle(hero).top) || 0);
     return {start,end:start + total + reelMeasure.offsetHeight,step:gallery/(planets.length-1)};
   }
-  hero.addEventListener('wheel',event => {
-    coast = null;
-    if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.metaKey ||
-        event.target.closest(bypass) || hero.querySelector('.star-tools').open ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    const b = flightBounds(), sign = Math.sign(event.deltaY);
-    if (!b || !sign || (sign < 0 && scrollY <= b.start+1) || (sign > 0 && scrollY >= b.end-1)) return;
-    const now = performance.now(), elapsed = now-wheelAt;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    const delta = Math.abs(event.deltaY)*unit;
-    if (sign !== wheelDirection || elapsed > 220) credit = b.step*.88;
-    else credit = Math.min(b.step*.88,credit+elapsed*b.step/690);
-    const allowed = Math.min(delta,credit,b.step*.53);
-    wheelAt = now; wheelDirection = sign; credit -= allowed;
-    if (allowed < delta && event.cancelable) {
-      event.preventDefault();
-      window.scrollBy({top:sign*allowed,behavior:'instant'});
-    }
-  },{passive:false});
+  window.addEventListener('wheel', () => { coast = null; }, {passive:true, capture:true});
   hero.addEventListener('touchstart',event => {
     coast = null; swipeStart = null;
     if (event.touches.length === 1 && !event.target.closest(bypass) && !hero.querySelector('.star-tools').open) {
