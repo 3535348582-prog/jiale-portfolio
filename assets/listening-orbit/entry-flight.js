@@ -20,9 +20,15 @@
     })).then(flags => flags.every(Boolean));
   }
 
-  document.querySelector('#entryOwner')?.addEventListener('click', () => {
-    if (!reduced.matches) warmLeo();
-  });
+  const ownerButton=document.getElementById('entryOwner');
+  function prepareOwner(){
+    if(!reduced.matches && document.getElementById('motionToggle')?.getAttribute('aria-pressed')!=='true') warmLeo();
+  }
+  // Start only on an intentional press. Hovering and ordinary guest entry fetch no lion video.
+  ownerButton?.addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0) prepareOwner();},{passive:true});
+  ownerButton?.addEventListener('click',prepareOwner);
+  document.getElementById('entryBack')?.addEventListener('click',()=>releaseLeo(lionMovie));
+
 
   const signs=[
     ['Ari','白羊座'],['Tau','金牛座'],['Gem','双子座'],['Cnc','巨蟹座'],
@@ -108,18 +114,67 @@
       else useHighRate=intervals.sort((a,b)=>a-b)[5]<12;
     });
   }
+  const backupBase=document.currentScript?.dataset.lionFallback;
+  const version='gaze-strike-8';
+  const mediaURL=(dir,file)=>new URL(file+'?v='+version,new URL(dir.endsWith('/')?dir:dir+'/',document.baseURI)).href;
+  // Keep native media loading for file:// and custom cross-origin hosts.
+  // On the portfolio origin, buffer the complete two-second clip during verification.
+  async function bufferClip(url,signal){
+    let store;
+    if(backupBase){
+      try{
+        store=await caches.open('portfolio-lion-'+version);
+        const cached=await store.match(url);
+        if(cached && cached.status===200 && cached.headers.get('Content-Type')?.startsWith('video/mp4')){
+          const blob=await cached.blob();
+          if(blob.size) return blob;
+        }
+      }catch{ /* Private browsing and limited storage still allow network playback. */ }
+    }
+    const response=await fetch(url,{signal,priority:'high',credentials:'omit'});
+    if(response.status!==200 || !response.headers.get('Content-Type')?.startsWith('video/mp4')) throw Error('Clip unavailable');
+    const blob=await response.blob();
+    if(!blob.size) throw Error('Empty clip');
+    if(store) store.put(url,new Response(blob,{headers:{'Content-Type':'video/mp4'}})).catch(()=>{});
+    return blob;
+  }
+  function releaseLeo(v){
+    if(!v) return;
+    v.abortClip?.abort();
+    v.pause();
+    if(v.clipURL) URL.revokeObjectURL(v.clipURL);
+    if(lionMovie===v) lionMovie=null;
+  }
   function warmLeo(){
     const portrait=matchMedia('(orientation: portrait)').matches;
     const name=portrait?'leo-launch-portrait':'leo-launch';
-    const film=name+(useHighRate?'':'-60');
-    if(lionMovie?.dataset.plate===name && lionMovie.dataset.film===film) return lionMovie;
+    // Keep the already selected frame rate if refresh-rate detection finishes during sign-in.
+    if(lionMovie?.dataset.plate===name && !lionMovie.error) return lionMovie;
+    releaseLeo(lionMovie);
+    const film=name+(useHighRate && !navigator.connection?.saveData?'':'-60');
     const v=document.createElement('video');
     v.dataset.plate=name;v.dataset.film=film;
     v.defaultMuted=true;v.muted=true;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true;
-    v.poster=base+name+'.webp?v=gaze-strike-8';
-    v.src=new URL(film+'.mp4?v=gaze-strike-8',new URL(lionVideoBase.endsWith('/')?lionVideoBase:lionVideoBase+'/',document.baseURI)).href;
+    v.poster=base+name+'.webp?v='+version;
     lionMovie=v;
-    v.load();
+    const src=mediaURL(lionVideoBase,film+'.mp4');
+    const native=()=>{
+      if(lionMovie!==v) return;
+      v.src=backupBase?mediaURL(backupBase,film+'.mp4'):src;
+      v.load();
+    };
+    if(!/^https?:$/.test(location.protocol) || new URL(src).origin!==location.origin || !window.AbortController){
+      native();
+      return v;
+    }
+    const controller=v.abortClip=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    v.clipReady=bufferClip(src,controller.signal).then(blob=>{
+      if(lionMovie!==v) return;
+      v.clipURL=URL.createObjectURL(blob);
+      v.src=v.clipURL;
+      v.load();
+    }).catch(native).finally(()=>clearTimeout(timeout));
     return v;
   }
 
@@ -137,6 +192,7 @@
     if (reduced.matches || document.querySelector('#motionToggle')?.getAttribute('aria-pressed')==='true' ||
         document.querySelector('.entry-flight')) return;
     const gold=role==='owner', duration=4400;
+    if(!gold) releaseLeo(lionMovie);
     const stage=document.createElement('div');
     stage.className='entry-flight '+(gold?'lion':'silver');
     stage.setAttribute('aria-hidden','true');
@@ -181,14 +237,25 @@
       skip=document.createElement('button');
       skip.type='button';skip.textContent='跳过动画，进入主页';
       skip.style.cssText='font:inherit;color:#f7edd5;background:#29241c;border:1px solid #baa77d;border-radius:4px;padding:10px 18px;cursor:pointer';
-      loading.append(text,skip);document.body.append(loading);
+      const indicator=document.createElement('div');
+      indicator.setAttribute('aria-hidden','true');
+      indicator.style.cssText='height:2px;width:min(180px,50vw);overflow:hidden;background:#ffffff20';
+      const pulse=document.createElement('div');
+      pulse.style.cssText='height:100%;width:50%;background:linear-gradient(90deg,transparent,'+(movie?'#edc17c':'#bdddf7')+',transparent)';
+      indicator.append(pulse);
+      pulse.animate([{transform:'translateX(-100%)'},{transform:'translateX(200%)'}],{duration:1250,iterations:Infinity});
+      loading.append(text,indicator,skip);document.body.append(loading);
       skip.addEventListener('click',dispose);
       document.addEventListener('keydown',onLoadingKey);
       skip.focus({preventScroll:true});
     }
-    showLoading(movie?'正在准备站主入场动画…':'正在准备访客星座动画…');
+    // A warm entrance should never flash an opaque loading screen.
+    const indicatorTimer=setTimeout(()=>{
+      if(!closed) showLoading(movie?'正在准备站主入场动画…':'正在准备访客星座动画…');
+    },160);
     function onLoadingKey(event){if(event.key==='Escape'){event.preventDefault();dispose();}}
     function clearLoading(){
+      clearTimeout(indicatorTimer);
       if(!loading)return;
       const restore=loading.contains(document.activeElement);
       document.removeEventListener('keydown',onLoadingKey);
@@ -213,8 +280,7 @@
         movie.removeEventListener('ended',dispose);
         if(failListener)movie.removeEventListener('error',failListener);
       }
-      movie?.pause();
-      if(movie) lionMovie=null;
+      releaseLeo(movie);
       stage.remove();root.classList.remove('entry-covered','entry-prime-earth');
       if(movie && homePrimed){
         // Commit the name and the prepared Earth together before resuming the animation.
@@ -238,7 +304,7 @@
     async function ready(){
       if((!movie && !await preload(guestNames)) || closed) return false;
       if(movie){
-        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        if(movie.clipReady) await movie.clipReady;
         if(closed) return false;
         await movie.play();
         if(closed){movie.pause();return false;}
